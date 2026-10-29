@@ -1,0 +1,144 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Project Management System{% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <!-- LEFT SIDE -->
+
+        <div class="nav-left">
+
+            <a href="{% url 'dashboard' %}" class="brand">
+
+                <span class="brand-icon">
+                    PH
+                </span>
+
+                <span class="brand-text">
+
+                    <strong>
+                        PROJECT HUB
+                    </strong>
+
+                    <small>
+                        Management System
+                    </small>
+
+                </span>
+
+            </a>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="nav-right">
+
+            {% if user.is_authenticated %}
+
+                <!-- DASHBOARD -->
+
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="dashboard-link"
+                >
+                    Dashboard
+                </a>
+                <!-- NOTIFICATIONS -->
+<a href="{% url 'notifications' %}"
+   class="notification-link"
+   title="Notifications">
+    <span class="notification-icon">🔔</span>
+  
+
+    {% if unread_notifications_count   %}
+        <span class="notification-badge">
+            {{ unread_notifications_count }}
+        </span>
+    {% endif %}
+</a>
+
+
+                <!-- LOGGED-IN USER -->
+
+                <div class="logged-user">
+
+                    <div class="user-mini-avatar">
+
+                        {% if user.full_name %}
+
+                            {{ user.full_name|first|upper }}
+
+                        {% else %}
+
+                            {{ user.email|first|upper }}
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="user-mini-info">
+
+                        <strong>
+                            {{ user.email }}
+                        </strong>
+
+                        <span>
+                            {{ user.role }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGOUT -->
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="logout-link"
+                >
+                    Logout
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN PAGE -->
+
+    <main class="main-container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</body>
+
+</html>

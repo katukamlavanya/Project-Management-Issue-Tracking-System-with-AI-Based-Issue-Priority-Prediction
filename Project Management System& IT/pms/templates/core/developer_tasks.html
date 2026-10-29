@@ -1,0 +1,360 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Assigned Tasks | Project Hub</title>
+
+    <link rel="stylesheet"
+          href="{% static 'developer_tasks.css' %}">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <!-- ================= HEADER ================= -->
+    <header class="top-header">
+
+        <div class="brand">
+            <a href="{% url 'dashboard' %}">
+                <span class="brand-icon">PH</span>
+                <span>PROJECT HUB</span>
+            </a>
+        </div>
+
+        <div class="header-right">
+
+            <div class="user-info">
+                <div class="user-avatar">
+                    {{ request.user.full_name|default:request.user.email|slice:":1"|upper }}
+                </div>
+
+                <div>
+                    <strong>
+                        {{ request.user.full_name|default:request.user.email }}
+                    </strong>
+
+                    <span>Developer</span>
+                </div>
+            </div>
+
+            <a href="{% url 'logout' %}" class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+    <main class="main-content">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="{% url 'developer_dashboard' %}">
+                Developer Portal
+            </a>
+            <span>/</span>
+            <span>My Assigned Tasks</span>
+        </div>
+
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <div>
+                <span class="section-label">DEVELOPER WORKSPACE</span>
+
+                <h1>My Assigned Tasks</h1>
+
+                <p>
+                    View your assigned development tasks, update progress,
+                    resolve issues, and collaborate with your project team.
+                </p>
+            </div>
+
+            <div class="task-count">
+                <strong>{{ tasks|length }}</strong>
+                <span>Assigned Tasks</span>
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATISTICS ================= -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">T</div>
+
+                <div>
+                    <span>Total Assigned</span>
+                    <strong>{{ tasks|length }}</strong>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon orange">!</div>
+
+                <div>
+                    <span>Active Tasks</span>
+
+                    <strong>
+                        {{ tasks|length }}
+                    </strong>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon purple">R</div>
+
+                <div>
+                    <span>In Review</span>
+                    <strong>0</strong>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+
+                <div>
+                    <span>Completed</span>
+
+                    <strong>0</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= TASK SECTION ================= -->
+        <section class="task-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Development Queue</h2>
+
+                    <p>
+                        Tasks assigned to you by the Project Manager.
+                    </p>
+                </div>
+
+                <div class="status-indicator">
+                    <span></span>
+                    Workspace Active
+                </div>
+
+            </div>
+
+
+            {% if tasks %}
+
+            <div class="table-container">
+
+                <table class="task-table">
+
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Project</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for task in tasks %}
+
+                        <tr>
+
+                            <!-- Task -->
+                            <td>
+                                <div class="task-info">
+
+                                    <div class="task-icon">
+                                        {% if task.task_type == 'Issue' %}
+                                            !
+                                        {% else %}
+                                            T
+                                        {% endif %}
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            {{ task.title }}
+                                        </strong>
+
+                                        <span>
+                                            {{ task.task_type|default:"Task" }}
+                                        </span>
+                                    </div>
+
+                                </div>
+                            </td>
+
+
+                            <!-- Project -->
+                            <td>
+                                <div class="project-name">
+                                    {{ task.project.project_name }}
+                                </div>
+                            </td>
+
+
+                            <!-- Priority -->
+                            <td>
+
+                                <span class="priority
+                                    {% if task.priority == 'High' %}
+                                        high
+                                    {% elif task.priority == 'Medium' %}
+                                        medium
+                                    {% elif task.priority == 'Low' %}
+                                        low
+                                    {% endif %}
+                                ">
+                                    {{ task.priority }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Status -->
+                            <td>
+
+                                <span class="status
+                                    {% if task.status == 'Completed' %}
+                                        completed
+                                    {% elif task.status == 'In Progress' %}
+                                        progress
+                                    {% elif task.status == 'In Review' %}
+                                        review
+                                    {% elif task.status == 'Failed' %}
+                                        failed
+                                    {% else %}
+                                        todo
+                                    {% endif %}
+                                ">
+                                    {{ task.status }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Due Date -->
+                            <td>
+
+                                {% if task.due_date %}
+
+                                    <div class="due-date">
+
+                                        <span class="calendar-icon">
+                                            📅
+                                        </span>
+
+                                        {{ task.due_date|date:"d M Y" }}
+
+                                    </div>
+
+                                {% else %}
+
+                                    <span class="no-date">
+                                        No deadline
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Action -->
+                            <td>
+
+                                <a href="{% url 'task_detail' task.pk %}"
+                                   class="open-task-btn">
+
+                                    Open Task
+
+                                    <span>→</span>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <!-- Empty State -->
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ✓
+                    </div>
+
+                    <h3>No Tasks Assigned</h3>
+
+                    <p>
+                        You currently don't have any tasks assigned to you.
+                        New tasks will appear here when the Project Manager
+                        assigns them.
+                    </p>
+
+                    <a href="{% url 'developer_dashboard' %}"
+                       class="back-btn">
+                        Back to Dashboard
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ================= FOOTER INFO ================= -->
+        <section class="developer-note">
+
+            <div class="note-icon">
+                💡
+            </div>
+
+            <div>
+                <strong>Development Workflow</strong>
+
+                <p>
+                    Open a task to review its requirements, update the task
+                    status, add development comments, and upload relevant
+                    files or attachments.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

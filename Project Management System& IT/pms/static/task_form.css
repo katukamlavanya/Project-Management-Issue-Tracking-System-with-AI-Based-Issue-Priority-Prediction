@@ -1,0 +1,550 @@
+/* =========================================================
+   PROJECT HUB — TASK / ISSUE FORM
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.task-page {
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 34px 30px 70px;
+    color: #0f172a;
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.task-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+.page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.page-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 3px;
+    border-radius: 999px;
+    background: #2563eb;
+}
+
+.task-page-header h1 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.task-page-header p {
+    margin: 9px 0 0;
+    max-width: 650px;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 17px;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+    background: #f8fafc;
+    border-color: #bfdbfe;
+    color: #2563eb;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   FORM CARD
+   ========================================================= */
+
+.task-form-card {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow:
+        0 12px 35px rgba(15, 23, 42, 0.07),
+        0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+/* =========================================================
+   CARD HEADER
+   ========================================================= */
+
+.form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 25px 30px;
+    border-bottom: 1px solid #e8edf4;
+    background: linear-gradient(
+        135deg,
+        #f8fbff 0%,
+        #ffffff 70%
+    );
+}
+
+.header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.form-card-header h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.form-card-header p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   FORM SECTION
+   ========================================================= */
+
+.form-section {
+    padding: 30px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 22px;
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.section-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 27px;
+    padding: 0 8px;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+/* =========================================================
+   FORM GRID
+   ========================================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.form-group {
+    min-width: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.form-group label span {
+    margin-left: 2px;
+    color: #dc2626;
+}
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.form-group input,
+.form-group select {
+    height: 46px;
+    padding: 0 13px;
+}
+
+.form-group textarea {
+    min-height: 135px;
+    padding: 12px 13px;
+    resize: vertical;
+    line-height: 1.55;
+}
+
+/* =========================================================
+   PLACEHOLDER
+   ========================================================= */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+/* =========================================================
+   HOVER
+   ========================================================= */
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #94a3b8;
+}
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.form-group select {
+    cursor: pointer;
+}
+
+/* =========================================================
+   DATE
+   ========================================================= */
+
+.form-group input[type="date"] {
+    cursor: pointer;
+}
+
+/* =========================================================
+   HELP TEXT
+   ========================================================= */
+
+.form-group small {
+    display: block;
+    margin-top: 7px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ERROR
+   ========================================================= */
+
+.field-error {
+    margin-top: 7px;
+    padding: 8px 10px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 22px 30px;
+    border-top: 1px solid #e8edf4;
+    background: #f8fafc;
+}
+
+/* =========================================================
+   CANCEL
+   ========================================================= */
+
+.cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 105px;
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.cancel-btn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    color: #1e293b;
+}
+
+/* =========================================================
+   SAVE
+   ========================================================= */
+
+.save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 135px;
+    height: 44px;
+    padding: 0 20px;
+    border: 1px solid #2563eb;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
+    transition: all 0.2s ease;
+}
+
+.save-btn span {
+    font-size: 15px;
+}
+
+.save-btn:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 17px rgba(37, 99, 235, 0.25);
+}
+
+.save-btn:active {
+    transform: translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .task-page {
+        padding: 28px 20px 55px;
+    }
+
+    .task-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .task-page-header h1 {
+        font-size: 28px;
+    }
+
+    .back-btn {
+        align-self: flex-start;
+    }
+
+    .form-card-header {
+        padding: 22px 24px;
+    }
+
+    .form-section {
+        padding: 25px 24px;
+    }
+
+    .form-actions {
+        padding: 20px 24px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .task-page {
+        padding: 22px 14px 45px;
+    }
+
+    .task-page-header {
+        margin-bottom: 20px;
+    }
+
+    .task-page-header h1 {
+        font-size: 25px;
+    }
+
+    .task-page-header p {
+        font-size: 14px;
+    }
+
+    .task-form-card {
+        border-radius: 14px;
+    }
+
+    .form-card-header {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .header-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        font-size: 18px;
+    }
+
+    .form-card-header h2 {
+        font-size: 17px;
+    }
+
+    .form-card-header p {
+        font-size: 12px;
+    }
+
+    .form-section {
+        padding: 22px 20px;
+    }
+
+    .section-title {
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        padding: 18px 20px;
+    }
+
+    .cancel-btn,
+    .save-btn {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .task-page {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .task-page-header h1 {
+        font-size: 23px;
+    }
+
+    .form-card-header,
+    .form-section,
+    .form-actions {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .section-title span {
+        min-width: 31px;
+    }
+}

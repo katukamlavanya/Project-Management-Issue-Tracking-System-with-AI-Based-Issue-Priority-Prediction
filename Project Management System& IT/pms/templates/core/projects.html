@@ -1,0 +1,532 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Projects | Project Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'projects.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="projects-page">
+
+    <!-- =====================================================
+         PAGE HEADER
+         ===================================================== -->
+
+    <div class="projects-header">
+
+        <div class="header-left">
+
+            <span class="page-label">
+                PROJECT MANAGEMENT
+            </span>
+
+            <h1>Projects</h1>
+
+            <p>
+                Track project progress, manage priorities, and monitor
+                delivery deadlines from one workspace.
+            </p>
+
+        </div>
+
+        {% if request.user.role == 'Project Manager' %}
+
+        <div class="header-right">
+
+            <a
+                href="{% url 'project_add' %}"
+                class="create-project-btn"
+            >
+                + Create Project
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         STATISTICS
+         ===================================================== -->
+
+    <div class="project-stats">
+
+        <!-- TOTAL PROJECTS -->
+        <div class="project-stat-card">
+
+            <div class="stat-icon purple">
+                P
+            </div>
+
+            <div class="stat-content">
+
+                <span class="stat-number">
+                    {{ projects|length }}
+                </span>
+
+                <span class="stat-label">
+                    Total Projects
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVE PROJECTS -->
+        <div class="project-stat-card">
+
+            <div class="stat-icon green">
+                ✓
+            </div>
+
+            <div class="stat-content">
+
+                <span class="stat-number">
+                    {{ active_projects }}
+                </span>
+
+                <span class="stat-label">
+                    Active Projects
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- DUE SOON -->
+        <div class="project-stat-card">
+
+            <div class="stat-icon orange">
+                !
+            </div>
+
+            <div class="stat-content">
+
+                <span class="stat-number">
+                    {{ upcoming_deadlines }}
+                </span>
+
+                <span class="stat-label">
+                    Due Soon
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PROJECT WORKSPACE
+         ===================================================== -->
+
+    <div class="projects-card">
+
+        <!-- CARD HEADER -->
+
+        <div class="projects-card-header">
+
+            <div class="workspace-title">
+
+                <div class="workspace-icon">
+                    P
+                </div>
+
+                <div>
+
+                    <h2>
+                        Project Workspace
+                    </h2>
+
+                    <p>
+                        View and manage all projects available in the system.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                <span>
+                    System Active
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PROJECT TABLE
+             ================================================= -->
+
+        <div class="table-wrapper">
+
+            <table class="projects-table">
+
+                <!-- TABLE HEADER -->
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Project</th>
+
+                        <th>Client</th>
+
+                        <th>Status</th>
+
+                        <th>Priority</th>
+
+                        <th>Deadline</th>
+
+                        <th>Created By</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <!-- TABLE BODY -->
+
+                <tbody>
+
+                    {% for p in projects %}
+
+                    <tr>
+
+                        <!-- =================================
+                             PROJECT NUMBER
+                             ================================= -->
+
+                        <td class="project-number">
+
+                            {{ forloop.counter }}
+
+                        </td>
+
+
+                        <!-- =================================
+                             PROJECT
+                             ================================= -->
+
+                        <td>
+
+                            <div class="project-info">
+
+                                <div class="project-icon">
+                                    P
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        {{ p.project_name }}
+                                    </strong>
+
+                                    <span>
+                                        Project #{{ p.pk }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- =================================
+                             CLIENT
+                             ================================= -->
+
+                        <td>
+
+                            {% if p.client %}
+
+                            <div class="creator">
+
+                                <div class="creator-avatar">
+
+                                    {% if p.client.full_name %}
+
+                                        {{ p.client.full_name|first|upper }}
+
+                                    {% else %}
+
+                                        {{ p.client.email|first|upper }}
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+
+                                        {{ p.client.full_name|default:"Client" }}
+
+                                    </strong>
+
+                                    <span>
+
+                                        {{ p.client.email }}
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            {% else %}
+
+                            <span class="no-client">
+                                No Client Assigned
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- =================================
+                             STATUS
+                             ================================= -->
+
+                        <td>
+
+                            <span class="project-status">
+
+                                <span class="status-small-dot"></span>
+
+                                {{ p.status }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- =================================
+                             PRIORITY
+                             ================================= -->
+
+                        <td>
+
+                            <span
+                                class="
+                                    priority-badge
+                                    {% if p.priority == 'Critical' %}
+                                        priority-critical
+                                    {% elif p.priority == 'High' %}
+                                        priority-high
+                                    {% elif p.priority == 'Low' %}
+                                        priority-low
+                                    {% else %}
+                                        priority-medium
+                                    {% endif %}
+                                "
+                            >
+
+                                {{ p.priority }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- =================================
+                             DEADLINE
+                             ================================= -->
+
+                        <td>
+
+                            <div class="deadline">
+
+                                <span class="calendar-icon">
+                                    📅
+                                </span>
+
+                                {{ p.deadline|date:"M d, Y" }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- =================================
+                             CREATED BY
+                             ================================= -->
+
+                        <td>
+
+                            <div class="creator">
+
+                                <div class="creator-avatar">
+
+                                    {% if p.created_by.full_name %}
+
+                                        {{ p.created_by.full_name|first|upper }}
+
+                                    {% else %}
+
+                                        {{ p.created_by.email|first|upper }}
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+
+                                        {{ p.created_by.full_name|default:"Project Manager" }}
+
+                                    </strong>
+
+                                    <span>
+
+                                        {{ p.created_by.email }}
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- =================================
+                             ACTIONS
+                             ================================= -->
+
+                        <td>
+
+                            <div class="project-actions">
+
+                                <!-- VIEW -->
+
+                                <a
+                                    href="{% url 'project_detail' p.pk %}"
+                                    class="view-btn"
+                                >
+                                    View
+                                </a>
+
+
+                                {% if request.user.role == 'Project Manager' %}
+
+                                <!-- EDIT -->
+
+                                <a
+                                    href="{% url 'project_edit' p.pk %}"
+                                    class="edit-btn"
+                                >
+                                    Edit
+                                </a>
+
+
+                                <!-- DELETE -->
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'project_delete' p.project_id %}"
+                                    class="delete-form"
+                                    onsubmit="return confirm(
+                                        'Are you sure you want to delete this project?\n\n' +
+                                        'This will permanently delete the project, all assigned tasks, comments, files, and activity reports.'
+                                    );"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="delete-btn"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- =====================================
+                         EMPTY PROJECT STATE
+                         ===================================== -->
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="8">
+
+                            <div class="empty-projects">
+
+                                <div class="empty-icon">
+                                    P
+                                </div>
+
+                                <h3>
+                                    No projects yet
+                                </h3>
+
+                                <p>
+                                    There are currently no projects in the system.
+                                </p>
+
+
+                                {% if request.user.role == 'Project Manager' %}
+
+                                <a
+                                    href="{% url 'project_add' %}"
+                                    class="create-project-btn"
+                                >
+                                    + Create Your First Project
+                                </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

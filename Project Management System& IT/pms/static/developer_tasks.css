@@ -1,0 +1,904 @@
+/* =====================================================
+   PROJECT HUB - DEVELOPER TASKS
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    background: #f5f7fb;
+    color: #172033;
+}
+
+
+/* =====================================================
+   PAGE
+   ===================================================== */
+
+.page-wrapper {
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.top-header {
+    height: 72px;
+    background: #ffffff;
+
+    border-bottom: 1px solid #e6e9ef;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 42px;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+/* Brand */
+
+.brand a {
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #182338;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    letter-spacing: .5px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 10px;
+
+    background: #2563eb;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* Header Right */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background: #e8efff;
+    color: #2563eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 800;
+}
+
+.user-info strong {
+    display: block;
+
+    font-size: 13px;
+    color: #1f2937;
+}
+
+.user-info span {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 11px;
+    color: #7b8495;
+}
+
+
+/* Logout */
+
+.logout-btn {
+    text-decoration: none;
+
+    color: #5d6677;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    padding: 9px 16px;
+
+    border: 1px solid #e1e5eb;
+
+    border-radius: 8px;
+
+    transition: .2s;
+}
+
+.logout-btn:hover {
+    background: #f8fafc;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+
+/* =====================================================
+   MAIN CONTENT
+   ===================================================== */
+
+.main-content {
+    max-width: 1380px;
+
+    margin: auto;
+
+    padding: 34px 42px 60px;
+}
+
+
+/* =====================================================
+   BREADCRUMB
+   ===================================================== */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 12px;
+
+    color: #8a93a3;
+
+    margin-bottom: 25px;
+}
+
+.breadcrumb a {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   PAGE HEADING
+   ===================================================== */
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+}
+
+.section-label {
+    display: inline-block;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    color: #2563eb;
+
+    margin-bottom: 8px;
+}
+
+.page-heading h1 {
+    font-size: 31px;
+
+    line-height: 1.2;
+
+    color: #182338;
+
+    margin-bottom: 9px;
+}
+
+.page-heading p {
+    font-size: 14px;
+
+    color: #70798a;
+
+    max-width: 700px;
+
+    line-height: 1.6;
+}
+
+
+/* Task Count */
+
+.task-count {
+    background: #ffffff;
+
+    border: 1px solid #e5e9f0;
+
+    border-radius: 12px;
+
+    padding: 15px 25px;
+
+    text-align: center;
+
+    min-width: 140px;
+}
+
+.task-count strong {
+    display: block;
+
+    font-size: 26px;
+
+    color: #2563eb;
+}
+
+.task-count span {
+    font-size: 11px;
+
+    color: #7a8495;
+}
+
+
+/* =====================================================
+   STATISTICS
+   ===================================================== */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: #ffffff;
+
+    border: 1px solid #e6e9ef;
+
+    border-radius: 13px;
+
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    transition: .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(20, 35, 60, .07);
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.stat-icon.blue {
+    background: #eaf1ff;
+    color: #2563eb;
+}
+
+.stat-icon.orange {
+    background: #fff4df;
+    color: #d97706;
+}
+
+.stat-icon.purple {
+    background: #f2eaff;
+    color: #7c3aed;
+}
+
+.stat-icon.green {
+    background: #e9f9ef;
+    color: #16a34a;
+}
+
+.stat-card span {
+    display: block;
+
+    font-size: 11px;
+
+    color: #7d8697;
+
+    margin-bottom: 4px;
+}
+
+.stat-card strong {
+    font-size: 22px;
+
+    color: #1d2738;
+}
+
+
+/* =====================================================
+   TASK SECTION
+   ===================================================== */
+
+.task-section {
+    background: #ffffff;
+
+    border: 1px solid #e5e9f0;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    margin-bottom: 22px;
+}
+
+
+/* Section Header */
+
+.section-header {
+    padding: 23px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #edf0f4;
+}
+
+.section-header h2 {
+    font-size: 18px;
+
+    color: #182338;
+
+    margin-bottom: 5px;
+}
+
+.section-header p {
+    font-size: 12px;
+
+    color: #80899a;
+}
+
+
+/* Workspace Status */
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 12px;
+
+    color: #4b5563;
+
+    font-weight: 600;
+}
+
+.status-indicator span {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow:
+        0 0 0 4px #dcfce7;
+}
+
+
+/* =====================================================
+   TABLE
+   ===================================================== */
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.task-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 900px;
+}
+
+.task-table thead {
+    background: #f8fafc;
+}
+
+.task-table th {
+    text-align: left;
+
+    padding: 14px 20px;
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: .8px;
+
+    color: #7c8494;
+
+    font-weight: 800;
+
+    border-bottom: 1px solid #e8ebf0;
+}
+
+.task-table td {
+    padding: 19px 20px;
+
+    border-bottom: 1px solid #edf0f4;
+
+    vertical-align: middle;
+}
+
+.task-table tbody tr {
+    transition: .15s;
+}
+
+.task-table tbody tr:hover {
+    background: #fafcff;
+}
+
+.task-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =====================================================
+   TASK INFO
+   ===================================================== */
+
+.task-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 250px;
+}
+
+.task-icon {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border-radius: 9px;
+
+    background: #edf3ff;
+
+    color: #2563eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+.task-info strong {
+    display: block;
+
+    font-size: 13px;
+
+    color: #253044;
+
+    margin-bottom: 4px;
+}
+
+.task-info span {
+    display: block;
+
+    font-size: 10px;
+
+    color: #929aaa;
+
+    text-transform: uppercase;
+
+    letter-spacing: .5px;
+}
+
+
+/* =====================================================
+   PROJECT
+   ===================================================== */
+
+.project-name {
+    font-size: 12px;
+
+    color: #465164;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   PRIORITY
+   ===================================================== */
+
+.priority {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+}
+
+.priority.high {
+    background: #feecec;
+    color: #dc2626;
+}
+
+.priority.medium {
+    background: #fff4df;
+    color: #b45309;
+}
+
+.priority.low {
+    background: #eaf7ef;
+    color: #15803d;
+}
+
+
+/* =====================================================
+   STATUS
+   ===================================================== */
+
+.status {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.status.todo {
+    background: #eef2f7;
+    color: #64748b;
+}
+
+.status.progress {
+    background: #eaf1ff;
+    color: #2563eb;
+}
+
+.status.review {
+    background: #f3e8ff;
+    color: #7c3aed;
+}
+
+.status.completed {
+    background: #eaf8ef;
+    color: #15803d;
+}
+
+.status.failed {
+    background: #feecec;
+    color: #dc2626;
+}
+
+
+/* =====================================================
+   DUE DATE
+   ===================================================== */
+
+.due-date {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #596274;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+.calendar-icon {
+    font-size: 12px;
+}
+
+.no-date {
+    color: #9ca3af;
+
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   OPEN TASK BUTTON
+   ===================================================== */
+
+.open-task-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 9px 14px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition: .2s;
+}
+
+.open-task-btn:hover {
+    background: #1d4ed8;
+
+    transform: translateX(2px);
+
+    box-shadow:
+        0 5px 12px rgba(37, 99, 235, .2);
+}
+
+.open-task-btn span {
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   EMPTY STATE
+   ===================================================== */
+
+.empty-state {
+    text-align: center;
+
+    padding: 65px 25px;
+}
+
+.empty-icon {
+    width: 60px;
+    height: 60px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+
+    background: #edf7f0;
+
+    color: #16a34a;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+
+    font-weight: 800;
+}
+
+.empty-state h3 {
+    font-size: 18px;
+
+    color: #263246;
+
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    max-width: 500px;
+
+    margin: auto;
+
+    color: #858e9f;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.back-btn {
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding: 10px 18px;
+
+    background: #2563eb;
+
+    color: white;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   DEVELOPMENT NOTE
+   ===================================================== */
+
+.developer-note {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    background: #f0f6ff;
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 12px;
+
+    padding: 18px 20px;
+}
+
+.note-icon {
+    font-size: 19px;
+}
+
+.developer-note strong {
+    display: block;
+
+    font-size: 13px;
+
+    color: #1e40af;
+
+    margin-bottom: 4px;
+}
+
+.developer-note p {
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    color: #52627a;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 30px 25px;
+    }
+
+    .top-header {
+        padding: 0 25px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .top-header {
+        height: auto;
+
+        padding: 15px 18px;
+
+        align-items: flex-start;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .user-info {
+        display: none;
+    }
+
+    .main-content {
+        padding: 25px 16px 40px;
+    }
+
+    .page-heading {
+        display: block;
+    }
+
+    .task-count {
+        margin-top: 18px;
+
+        display: inline-block;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        display: block;
+    }
+
+    .status-indicator {
+        margin-top: 15px;
+    }
+}

@@ -1,0 +1,1014 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}
+    {{ project.project_name }} | Project Hub
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'project_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="project-detail-page">
+
+    <!-- =====================================================
+         BREADCRUMB
+    ====================================================== -->
+    <div class="breadcrumb">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <span>/</span>
+        <a href="{% url 'projects' %}">Projects</a>
+        <span>/</span>
+        <strong>{{ project.project_name }}</strong>
+    </div>
+
+
+    <!-- =====================================================
+         PROJECT HERO
+    ====================================================== -->
+    <section class="project-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                PROJECT DETAILS
+            </span>
+
+            <h1>
+                {{ project.project_name }}
+            </h1>
+
+            <p>
+                Manage project information, timeline, tasks and team activities.
+            </p>
+
+            <div class="hero-meta">
+
+                <span class="status-badge">
+                    <span class="status-dot"></span>
+                    {{ project.status }}
+                </span>
+
+                <span class="priority-badge">
+                    {{ project.priority }} Priority
+                </span>
+
+                <span class="project-id">
+                    Project #{{ project.project_id }}
+                </span>
+
+            </div>
+
+        </div>
+
+        {% if request.user.role == 'Project Manager' %}
+        <div class="hero-actions">
+            <a
+                href="{% url 'project_edit' project.project_id %}"
+                class="edit-btn"
+            >
+                <span>✎</span>
+                Edit Project
+            </a>
+        </div>
+        {% endif %}
+
+    </section>
+
+
+    <!-- =====================================================
+         PROJECT OVERVIEW
+    ====================================================== -->
+    <div class="overview-grid">
+
+        <!-- DESCRIPTION -->
+        <section class="content-card description-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    ☰
+                </div>
+
+                <div>
+                    <h2>Project Overview</h2>
+                    <p>Project description and objectives</p>
+                </div>
+
+            </div>
+
+            <div class="description-content">
+
+                {% if project.description %}
+                    <p>{{ project.description }}</p>
+                {% else %}
+                    <p class="empty-description">
+                        No project description has been added yet.
+                    </p>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT OWNER -->
+        <section class="content-card owner-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    👤
+                </div>
+
+                <div>
+                    <h2>Project Owner</h2>
+                    <p>Person responsible for this project</p>
+                </div>
+
+            </div>
+
+            {% if project.created_by %}
+
+            <div class="owner-profile">
+
+                <div class="owner-avatar">
+
+                    {% if project.created_by.full_name %}
+                        {{ project.created_by.full_name|first|upper }}
+                    {% else %}
+                        {{ project.created_by.email|first|upper }}
+                    {% endif %}
+
+                </div>
+
+                <div class="owner-info">
+
+                    <strong>
+                        {{ project.created_by.full_name|default:"Project Manager" }}
+                    </strong>
+
+                    <span>
+                        Project Manager
+                    </span>
+
+                    <small>
+                        {{ project.created_by.email }}
+                    </small>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="no-client">
+                <strong>No Project Owner</strong>
+                <span>No project owner has been assigned.</span>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- CLIENT -->
+        <section class="content-card owner-card client-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    👥
+                </div>
+
+                <div>
+                    <h2>Client</h2>
+                    <p>Client associated with this project</p>
+                </div>
+
+            </div>
+
+            {% if project.client %}
+
+            <div class="owner-profile">
+
+                <div class="owner-avatar">
+
+                    {% if project.client.full_name %}
+                        {{ project.client.full_name|first|upper }}
+                    {% else %}
+                        {{ project.client.email|first|upper }}
+                    {% endif %}
+
+                </div>
+
+                <div class="owner-info">
+
+                    <strong>
+                        {{ project.client.full_name|default:"Client" }}
+                    </strong>
+
+                    <span>
+                        Client
+                    </span>
+
+                    <small>
+                        {{ project.client.email }}
+                    </small>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="no-client">
+                <strong>No Client Assigned</strong>
+                <span>
+                    This project does not have a client assigned yet.
+                </span>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+
+    <!-- =====================================================
+         PROJECT TIMELINE
+    ====================================================== -->
+    <section class="content-card timeline-card">
+
+        <div class="card-heading">
+
+            <div class="heading-icon">
+                ◷
+            </div>
+
+            <div>
+                <h2>Project Timeline</h2>
+                <p>Important project dates</p>
+            </div>
+
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <div class="timeline-icon">
+                    01
+                </div>
+
+                <div class="timeline-content">
+                    <span>START DATE</span>
+
+                    <strong>
+                        {% if project.start_date %}
+                            {{ project.start_date|date:"M d, Y" }}
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item">
+
+                <div class="timeline-icon">
+                    02
+                </div>
+
+                <div class="timeline-content">
+                    <span>END DATE</span>
+
+                    <strong>
+                        {% if project.end_date %}
+                            {{ project.end_date|date:"M d, Y" }}
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item deadline-item">
+
+                <div class="timeline-icon">
+                    !
+                </div>
+
+                <div class="timeline-content">
+                    <span>DEADLINE</span>
+
+                    <strong>
+                        {% if project.deadline %}
+                            {{ project.deadline|date:"M d, Y" }}
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PROJECT SUMMARY
+    ====================================================== -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon red">
+                ✓
+            </div>
+
+            <div class="stat-content">
+                <span>STATUS</span>
+                <strong>{{ project.status }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                !
+            </div>
+
+            <div class="stat-content">
+                <span>PRIORITY</span>
+                <strong>{{ project.priority }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                #
+            </div>
+
+            <div class="stat-content">
+                <span>TASKS</span>
+                <strong>{{ total_tasks }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                ●
+            </div>
+
+            <div class="stat-content">
+                <span>OWNER</span>
+
+                <strong>
+                    {{ project.created_by.full_name|default:"Project Manager" }}
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         BOTTOM DASHBOARD
+    ====================================================== -->
+    <div class="bottom-dashboard">
+
+
+        <!-- =================================================
+             ACTIVITY TIMELINE
+        ================================================== -->
+        <section class="activity-card">
+
+            <div class="bottom-card-header">
+
+                <div>
+                    <span class="section-label">
+                        PROJECT HISTORY
+                    </span>
+
+                    <h2>
+                        Activity Timeline
+                    </h2>
+
+                    <p>
+                        Recent project activities and updates
+                    </p>
+                </div>
+
+                <div class="activity-count">
+                    {{ activities|length }}
+                </div>
+
+            </div>
+
+
+            <div class="activity-timeline">
+
+                {% for activity in activities %}
+
+                <div class="activity-item">
+
+                    <div class="activity-marker">
+
+                        {% if activity.report_type == 'QA Review' %}
+                            ✓
+
+                        {% elif activity.report_type == 'Task Status' %}
+                            ↻
+
+                        {% elif activity.report_type == 'Task Update' %}
+                            +
+
+                        {% elif activity.report_type == 'Bug' %}
+                            !
+
+                        {% else %}
+                            •
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="activity-content">
+
+                        <div class="activity-title-row">
+
+                            <strong>
+                                {% if activity.action %}
+                                    {{ activity.action }}
+                                {% else %}
+                                    Activity Update
+                                {% endif %}
+                            </strong>
+
+                        </div>
+
+
+                        {% if activity.details %}
+                        <p>
+                            {{ activity.details }}
+                        </p>
+                        {% endif %}
+
+
+                        {% if activity.old_status and activity.new_status %}
+
+                        <div class="activity-status-change">
+
+                            <span>
+                                {{ activity.old_status }}
+                            </span>
+
+                            <span class="status-arrow">
+                                →
+                            </span>
+
+                            <span>
+                                {{ activity.new_status }}
+                            </span>
+
+                        </div>
+
+                        {% endif %}
+
+
+                        <div class="activity-meta">
+
+                            <span>
+                                {% if activity.user.full_name %}
+                                    {{ activity.user.full_name }}
+                                {% else %}
+                                    {{ activity.user.email }}
+                                {% endif %}
+                            </span>
+
+                            <span>·</span>
+
+                            <span>
+                                {{ activity.generated_at|date:"M d, Y · h:i A" }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="no-activity">
+
+                    <div class="no-activity-icon">
+                        •
+                    </div>
+
+                    <strong>
+                        No project activity yet
+                    </strong>
+
+                    <p>
+                        Project activities will appear here as work progresses.
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             WORK ITEMS
+        ================================================== -->
+        <section class="work-items-card">
+
+            <div class="bottom-card-header">
+
+                <div>
+                    <span class="section-label">
+                        WORK ITEMS
+                    </span>
+
+                    <h2>
+                        Tasks &amp; Issues
+                    </h2>
+
+                    <p>
+                        Work items associated with this project
+                    </p>
+                </div>
+
+                <div class="task-counter">
+
+                    <strong>
+                        {{ total_tasks }}
+                    </strong>
+
+                    <span>
+                        {% if total_tasks == 1 %}
+                            Item
+                        {% else %}
+                            Items
+                        {% endif %}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            {% if tasks %}
+
+
+            <!-- WORK ITEM SUMMARY -->
+
+            <div class="task-mini-summary">
+
+                <div class="mini-summary-card">
+
+                    <div class="mini-summary-icon task-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <span>TOTAL TASKS</span>
+                        <strong>{{ normal_tasks }}</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="mini-summary-card">
+
+                    <div class="mini-summary-icon issue-icon">
+                        !
+                    </div>
+
+                    <div>
+                        <span>ISSUES</span>
+                        <strong>{{ total_issues }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TASK TABLE -->
+
+            <div class="tasks-table-card">
+
+                <div class="table-wrapper">
+
+                    <table class="tasks-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>TYPE</th>
+                                <th>TITLE</th>
+                                <th>ASSIGNED TO</th>
+                                <th>STATUS</th>
+                                <th>PRIORITY</th>
+                                <th>DUE DATE</th>
+                                <th>ACTION</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for t in tasks %}
+
+                            <tr>
+
+                                <!-- TYPE -->
+
+                                <td>
+
+                                    {% if t.task_type == 'Issue' %}
+
+                                    <span class="type-badge issue">
+                                        <span>!</span>
+                                        Issue
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="type-badge task">
+                                        <span>✓</span>
+                                        Task
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- TITLE -->
+
+                                <td>
+
+                                    <div class="task-title-cell">
+
+                                        <strong class="task-name">
+                                            {{ t.title }}
+                                        </strong>
+
+                                        {% if t.description %}
+
+                                        <small>
+                                            {{ t.description|truncatechars:70 }}
+                                        </small>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- ASSIGNED USER -->
+
+                                <td>
+
+                                    {% if t.assigned_to %}
+
+                                    <div class="assigned-user">
+
+                                        <div class="small-avatar">
+
+                                            {% if t.assigned_to.full_name %}
+                                                {{ t.assigned_to.full_name|first|upper }}
+                                            {% else %}
+                                                {{ t.assigned_to.email|first|upper }}
+                                            {% endif %}
+
+                                        </div>
+
+                                        <div class="assigned-user-info">
+
+                                            <strong>
+                                                {{ t.assigned_to.full_name|default:"Team Member" }}
+                                            </strong>
+
+                                            <small>
+                                                {{ t.assigned_to.role }}
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                    {% else %}
+
+                                    <span class="unassigned">
+                                        Unassigned
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- STATUS -->
+
+                                <td>
+
+                                    <span class="task-status
+
+                                        {% if t.status == 'Completed' %}
+                                            completed
+                                        {% elif t.status == 'In Progress' %}
+                                            progress
+                                        {% elif t.status == 'In Review' %}
+                                            review
+                                        {% elif t.status == 'Blocked' %}
+                                            blocked
+                                        {% elif t.status == 'Pending' %}
+                                            pending
+                                        {% elif t.status == 'Open' %}
+                                            open
+                                        {% elif t.status == 'To Do' %}
+                                            todo
+                                        {% endif %}
+
+                                    ">
+
+                                        {{ t.status }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- PRIORITY -->
+
+                                <td>
+
+                                    <span class="task-priority
+
+                                        {% if t.priority == 'Critical' %}
+                                            critical
+                                        {% elif t.priority == 'High' %}
+                                            high
+                                        {% elif t.priority == 'Medium' %}
+                                            medium
+                                        {% elif t.priority == 'Low' %}
+                                            low
+                                        {% endif %}
+
+                                    ">
+
+                                        {{ t.priority }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- DUE DATE -->
+
+                                <td>
+
+                                    {% if t.due_date %}
+
+                                    <span class="due-date">
+                                        {{ t.due_date|date:"M d, Y" }}
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="no-date">
+                                        No deadline
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- ACTION -->
+
+                                <td>
+
+                                    <a
+                                        href="{% url 'task_detail' t.pk %}"
+                                        class="view-btn"
+                                    >
+                                        View
+                                        <span>→</span>
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="tasks-table-footer">
+
+                    Showing
+
+                    <strong>
+                        {{ total_tasks }}
+                    </strong>
+
+                    {% if total_tasks == 1 %}
+                        work item
+                    {% else %}
+                        work items
+                    {% endif %}
+
+                    for this project.
+
+                </div>
+
+            </div>
+
+
+            {% else %}
+
+
+            <!-- =================================================
+                 EMPTY WORKSPACE
+            ================================================== -->
+
+            <div class="empty-workspace">
+
+                <div class="workspace-icon">
+                    ✓
+                </div>
+
+                <span class="workspace-label">
+                    WORKSPACE
+                </span>
+
+                <h3>
+                    No tasks or issues yet
+                </h3>
+
+                <p>
+                    This project currently has no work items.
+                    Tasks and issues will appear here once they are created.
+                </p>
+
+
+                <div class="workspace-info-grid">
+
+                    <div class="workspace-info-card">
+
+                        <div class="workspace-info-icon task-info-icon">
+                            ✓
+                        </div>
+
+                        <div>
+                            <span>TASKS</span>
+                            <strong>0</strong>
+                            <small>No tasks assigned</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="workspace-info-card">
+
+                        <div class="workspace-info-icon issue-info-icon">
+                            !
+                        </div>
+
+                        <div>
+                            <span>ISSUES</span>
+                            <strong>0</strong>
+                            <small>No issues reported</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="workspace-info-card">
+
+                        <div class="workspace-info-icon status-info-icon">
+                            ●
+                        </div>
+
+                        <div>
+                            <span>STATUS</span>
+                            <strong>{{ project.status }}</strong>
+                            <small>Current project status</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workspace-ready">
+
+                    <div class="ready-check">
+                        ✓
+                    </div>
+
+                    <div class="ready-content">
+
+                        <strong>
+                            Your project workspace is ready
+                        </strong>
+
+                        <p>
+                            Start adding tasks and issues to begin tracking
+                            project progress, assignments and deadlines.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+
+    <!-- =====================================================
+         PROJECT FOOTER
+    ====================================================== -->
+    <footer class="project-detail-footer">
+
+        <div class="footer-project">
+
+            <span class="footer-label">
+                PROJECT
+            </span>
+
+            <strong>
+                {{ project.project_name }}
+            </strong>
+
+        </div>
+
+
+        <div class="footer-stats">
+
+            <div class="footer-stat">
+                <span>TASKS</span>
+                <strong>{{ total_tasks }}</strong>
+            </div>
+
+            <div class="footer-stat">
+                <span>ISSUES</span>
+                <strong>{{ total_issues }}</strong>
+            </div>
+
+            <div class="footer-stat">
+                <span>STATUS</span>
+                <strong>{{ project.status }}</strong>
+            </div>
+
+        </div>
+
+    </footer>
+
+</div>
+
+{% endblock %}

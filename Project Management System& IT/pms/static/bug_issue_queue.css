@@ -1,0 +1,495 @@
+/* =========================================================
+   BUG & ISSUE QUEUE
+========================================================= */
+
+.bug-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 30px 50px;
+    color: #0f172a;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.bug-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+.header-left {
+    flex: 1;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: #0f172a;
+}
+
+.page-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.bug-header h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.bug-header p {
+    max-width: 680px;
+    margin: 10px 0 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   QUEUE SUMMARY
+========================================================= */
+
+.queue-summary {
+    min-width: 130px;
+    padding: 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.summary-number {
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 800;
+}
+
+.summary-label {
+    margin-top: 7px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.queue-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+    padding: 16px 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.queue-toolbar strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.queue-toolbar span {
+    display: block;
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.queue-status {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   BUG LIST
+========================================================= */
+
+.bug-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* =========================================================
+   BUG CARD
+========================================================= */
+
+.bug-card {
+    display: flex;
+    gap: 18px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.bug-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+
+/* =========================================================
+   BUG ICON
+========================================================= */
+
+.bug-icon {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #fff1f2;
+    color: #e11d48;
+
+    font-size: 19px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   BUG CONTENT
+========================================================= */
+
+.bug-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.bug-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.bug-type {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.bug-top h2 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 750;
+    color: #0f172a;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status-badge {
+    flex-shrink: 0;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    background: #f1f5f9;
+    color: #475569;
+
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.bug-description {
+    margin: 9px 0 18px;
+
+    color: #64748b;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   DETAILS
+========================================================= */
+
+.bug-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #f1f5f9;
+}
+
+.detail-item {
+    min-width: 100px;
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: 4px;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-item strong {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   PRIORITY
+========================================================= */
+
+.priority {
+    font-weight: 750;
+}
+
+
+/* =========================================================
+   SEVERITY
+========================================================= */
+
+.severity {
+    font-weight: 750;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.bug-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 17px;
+}
+
+.open-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 14px;
+
+    border-radius: 7px;
+
+    background: #0f172a;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition: opacity 0.2s ease;
+}
+
+.open-btn:hover {
+    opacity: 0.88;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state {
+    padding: 65px 25px;
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.empty-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 16px;
+
+    border-radius: 50%;
+
+    background: #f1f5f9;
+    color: #475569;
+
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.empty-state h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.empty-state p {
+    margin: 8px 0 20px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.tasks-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 15px;
+
+    border-radius: 7px;
+
+    background: #0f172a;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tasks-btn:hover {
+    opacity: 0.88;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .bug-page {
+        padding: 25px 18px 40px;
+    }
+
+    .bug-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .queue-summary {
+        width: 100%;
+    }
+
+    .bug-top {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .status-badge {
+        align-self: flex-start;
+    }
+
+    .bug-details {
+        gap: 16px;
+    }
+
+    .queue-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .bug-header h1 {
+        font-size: 24px;
+    }
+
+    .bug-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .bug-icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .bug-top h2 {
+        font-size: 15px;
+    }
+
+    .bug-description {
+        font-size: 12px;
+    }
+
+    .bug-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bug-actions {
+        justify-content: stretch;
+    }
+
+    .open-btn {
+        width: 100%;
+    }
+}

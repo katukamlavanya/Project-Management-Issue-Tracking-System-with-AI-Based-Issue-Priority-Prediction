@@ -1,0 +1,281 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}
+    Report Bug | Project Hub
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'report_bug.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="report-bug-page">
+
+    <div class="report-bug-header">
+
+        <span class="page-label">
+            QUALITY ASSURANCE
+        </span>
+
+        <h1>
+            Report a Bug
+        </h1>
+
+        <p>
+            Report an issue found during testing so the development
+            team can investigate and resolve it.
+        </p>
+
+    </div>
+
+
+    <div class="report-bug-card">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            <!-- ================================================= -->
+            <!-- PROJECT -->
+            <!-- ================================================= -->
+
+            <div class="form-group">
+
+                <label for="project">
+                    Project
+                </label>
+
+                <select
+                    name="project"
+                    id="project"
+                    required
+                >
+
+                    <option value="">
+                        Select Project
+                    </option>
+
+                    {% for project in projects %}
+
+                        <option value="{{ project.project_id }}">
+                            {{ project.project_name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+                {% for project in projects %}
+    <option value="{{ project.project_id }}">
+        {{ project.project_name }}
+    </option>
+{% endfor %}
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- RELATED TASK -->
+            <!-- ================================================= -->
+
+            <div class="form-group">
+
+                <label for="task">
+                    Related Task
+                </label>
+
+                <select
+    name="task"
+    id="task"
+    required
+>
+
+                    <option value="">
+                        Select Related Task
+                    </option>
+
+                </select>
+
+                <small>
+                    Select the task where you found the issue.
+                </small>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- BUG TITLE -->
+            <!-- ================================================= -->
+
+            <div class="form-group">
+
+                <label for="title">
+                    Bug Title
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    id="title"
+                    placeholder="Enter a short bug title"
+                    required
+                >
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- DESCRIPTION -->
+            <!-- ================================================= -->
+
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea
+                    name="description"
+                    id="description"
+                    rows="6"
+                    placeholder="Describe the issue, steps to reproduce, expected result, and actual result..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- PRIORITY -->
+            <!-- ================================================= -->
+
+            <div class="form-group">
+
+                <label for="priority">
+                    Priority
+                </label>
+
+                <select
+                    name="priority"
+                    id="priority"
+                    required
+                >
+
+                    <option value="Low">
+                        Low
+                    </option>
+
+                    <option value="Medium" selected>
+                        Medium
+                    </option>
+
+                    <option value="High">
+                        High
+                    </option>
+
+                    <option value="Critical">
+                        Critical
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ACTIONS -->
+            <!-- ================================================= -->
+
+            <div class="form-actions">
+
+                <a
+                    href="{% url 'tester_dashboard' %}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Report Bug
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- LOAD TASKS WHEN PROJECT CHANGES -->
+<!-- ========================================================= -->
+
+<script>
+
+document.getElementById("project").addEventListener("change", function () {
+
+    const projectId = this.value;
+    const taskSelect = document.getElementById("task");
+
+    // Clear current tasks
+    taskSelect.innerHTML = `
+        <option value="">
+            Select Related Task
+        </option>
+    `;
+
+    if (!projectId) {
+        return;
+    }
+
+    fetch(`/get-project-tasks/?project_id=${projectId}`)
+        .then(response => response.json())
+        .then(data => {
+
+            if (data.tasks.length === 0) {
+
+                taskSelect.innerHTML = `
+                    <option value="">
+                        No tasks available
+                    </option>
+                `;
+
+                return;
+            }
+
+            data.tasks.forEach(task => {
+
+                const option = document.createElement("option");
+
+                option.value = task.task_id;
+                option.textContent = task.title;
+
+                taskSelect.appendChild(option);
+
+            });
+
+        })
+        .catch(error => {
+
+            console.error("Error loading tasks:", error);
+
+            taskSelect.innerHTML = `
+                <option value="">
+                    Unable to load tasks
+                </option>
+            `;
+
+        });
+
+});
+
+</script>
+
+{% endblock %}

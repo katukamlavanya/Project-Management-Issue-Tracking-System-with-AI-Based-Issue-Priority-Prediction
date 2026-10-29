@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Project Management System</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'aboutus.css' %}">
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+<header class="navbar">
+
+    <div class="brand">
+
+        <img src="{% static 'logo.jpg' %}"
+             alt="SYNCFRAME Logo"
+             class="logo">
+
+        <div class="brand-text">
+            <span class="brand-title">SYNCFRAME</span>
+            <span class="brand-subtitle">Project Suite</span>
+        </div>
+
+    </div>
+
+    <nav class="nav-links">
+        <a href="{% url 'aboutus' %}" class="nav-item">About Us</a>
+        <a href="{% url 'contactus' %}" class="nav-item">Contact Us</a>
+        <a href="{% url 'login' %}" class="nav-item">Login</a>
+        <a href="{% url 'signup' %}" class="nav-item">Sign Up</a>
+        <a href="{% url 'dashboard' %}" class="nav-item">Dashboard</a>
+    </nav>
+
+</header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>About Our Project</h1>
+
+            <p>
+                A centralized Project Management and Issue Tracking
+                System designed to simplify project planning,
+                collaboration, task management, and issue tracking.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="container">
+
+
+        <!-- ABOUT PROJECT -->
+
+        <section class="content-section">
+
+            <h2>Project Management and Issue Tracking System</h2>
+
+            <p>
+                The Project Management and Issue Tracking System is a
+                web-based application developed to provide organizations
+                with a centralized platform for managing projects,
+                assigning tasks, tracking issues, monitoring progress,
+                and improving collaboration among team members.
+            </p>
+
+            <p>
+                The system enables administrators, project managers,
+                developers, testers, and clients to work within a
+                structured environment where project information,
+                responsibilities, deadlines, tasks, and issues can be
+                managed efficiently.
+            </p>
+
+            <p>
+                By bringing project activities into a single platform,
+                the system reduces dependency on manual processes and
+                scattered communication. It provides better visibility
+                into project status and helps teams make informed
+                decisions throughout the project lifecycle.
+            </p>
+
+        </section>
+
+
+        <!-- PURPOSE -->
+
+        <section class="content-section">
+
+            <h2>Our Purpose</h2>
+
+            <p>
+                The primary purpose of this system is to improve the
+                efficiency, transparency, and organization of project
+                management activities.
+            </p>
+
+            <p>
+                Project managers can create projects, assign team
+                members, allocate tasks, monitor deadlines, and track
+                project progress. Developers and testers can manage
+                their assigned work and report issues, while clients
+                can monitor relevant project information.
+            </p>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="content-section">
+
+            <h2>Key Features</h2>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        👥
+                    </div>
+
+                    <h3>User Management</h3>
+
+                    <p>
+                        Provides role-based access for administrators,
+                        project managers, developers, testers, and clients.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        📁
+                    </div>
+
+                    <h3>Project Management</h3>
+
+                    <p>
+                        Enables project managers to create projects,
+                        define deadlines, assign members, and monitor
+                        project status.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ✓
+                    </div>
+
+                    <h3>Task Management</h3>
+
+                    <p>
+                        Allows tasks to be created, assigned,
+                        prioritized, monitored, and completed.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ⚠
+                    </div>
+
+                    <h3>Issue Tracking</h3>
+
+                    <p>
+                        Helps teams report bugs and issues, define
+                        severity and priority, and track their resolution.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        📊
+                    </div>
+
+                    <h3>Activity Monitoring</h3>
+
+                    <p>
+                        Maintains project activity records to provide
+                        transparency and visibility into important actions.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        🔔
+                    </div>
+
+                    <h3>Reports & Notifications</h3>
+
+                    <p>
+                        Provides useful reports and notifications to
+                        keep project teams informed and updated.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OBJECTIVES -->
+
+        <section class="content-section">
+
+            <h2>Project Objectives</h2>
+
+            <ul class="objectives">
+
+                <li>
+                    Centralize project and task information in one platform.
+                </li>
+
+                <li>
+                    Improve communication and collaboration between project teams.
+                </li>
+
+                <li>
+                    Provide clear visibility into project progress and deadlines.
+                </li>
+
+                <li>
+                    Simplify issue reporting and tracking.
+                </li>
+
+                <li>
+                    Improve accountability through role-based responsibilities.
+                </li>
+
+                <li>
+                    Maintain activity records for better project transparency.
+                </li>
+
+                <li>
+                    Reduce manual project management activities.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- TECHNOLOGY -->
+
+        <section class="content-section">
+
+            <h2>Technology Used</h2>
+
+            <p>
+                The application is developed using Python and Django
+                as the backend framework. HTML, CSS, and JavaScript
+                are used to create an interactive and responsive
+                user interface.
+            </p>
+
+            <p>
+                MySQL is used as the database management system for
+                securely storing user information, project details,
+                tasks, issues, comments, activity records, and other
+                application data.
+            </p>
+
+            <div class="technology-list">
+
+                <span>Python</span>
+                <span>Django</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>MySQL</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+
+        <section class="cta-section">
+
+            <h2>Ready to Manage Your Projects?</h2>
+
+            <p>
+                Access the platform to manage projects, collaborate
+                with your team, track tasks, and monitor issues efficiently.
+            </p>
+
+            <a href="{% url 'login' %}" class="cta-button">
+                Login to Dashboard
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-links">
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+            <a href="{% url 'aboutus' %}">
+                About Us
+            </a>
+
+            <a href="{% url 'contactus' %}">
+                Contact Us
+            </a>
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+            <a href="{% url 'signup' %}">
+                Sign Up
+            </a>
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+        </div>
+
+        <p>
+            © 2026 Project Management and Issue Tracking System.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

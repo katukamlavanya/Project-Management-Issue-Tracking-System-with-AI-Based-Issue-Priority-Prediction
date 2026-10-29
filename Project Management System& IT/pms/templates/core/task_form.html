@@ -1,0 +1,385 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Create Task / Issue | Project Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'task_form.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="task-page">
+
+    <!-- PAGE HEADER -->
+    <div class="task-page-header">
+
+        <div>
+            <span class="page-eyebrow">WORK MANAGEMENT</span>
+
+            <h1>Create Task / Issue</h1>
+
+            <p>
+                Create a work item, assign it to a team member,
+                and define its priority and deadline.
+            </p>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+    <div class="task-form-card">
+
+        <div class="form-card-header">
+
+            <div class="header-icon">
+                ✓
+            </div>
+
+            <div>
+                <h2>Task / Issue Details</h2>
+                <p>Provide the information required for this work item.</p>
+            </div>
+
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- PROJECT -->
+            <div class="form-section">
+
+                <div class="section-title">
+                    <span>01</span>
+                    Project Information
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="{{ form.project.id_for_label }}">
+                            Project
+                            <span>*</span>
+                        </label>
+
+                        {{ form.project }}
+
+                        {% if form.project.errors %}
+                            <div class="field-error">
+                                {{ form.project.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BASIC DETAILS -->
+            <div class="form-section">
+
+                <div class="section-title">
+                    <span>02</span>
+                    Basic Details
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="{{ form.title.id_for_label }}">
+                            Title
+                            <span>*</span>
+                        </label>
+
+                        {{ form.title }}
+
+                        {% if form.title.errors %}
+                            <div class="field-error">
+                                {{ form.title.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="{{ form.description.id_for_label }}">
+                            Description
+                            <span>*</span>
+                        </label>
+
+                        {{ form.description }}
+
+                        <small>
+                            Clearly describe the task, requirement, or issue.
+                        </small>
+
+                        {% if form.description.errors %}
+                            <div class="field-error">
+                                {{ form.description.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ASSIGNMENT -->
+            <div class="form-section">
+
+                <div class="section-title">
+                    <span>03</span>
+                    Assignment
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="{{ form.assigned_to.id_for_label }}">
+                            Assign To
+                        </label>
+
+                        {{ form.assigned_to }}
+
+                        <small>
+                            Select the developer or tester responsible
+                            for this work item.
+                        </small>
+
+                        {% if form.assigned_to.errors %}
+                            <div class="field-error">
+                                {{ form.assigned_to.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.task_type.id_for_label }}">
+                            Task Type
+                            <span>*</span>
+                        </label>
+
+                        {{ form.task_type }}
+
+                        {% if form.task_type.errors %}
+                            <div class="field-error">
+                                {{ form.task_type.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRIORITY -->
+            <div class="form-section">
+
+                <div class="section-title">
+                    <span>04</span>
+                    Priority & Classification
+                </div>
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.priority.id_for_label }}">
+                            Priority
+                        </label>
+
+                        {{ form.priority }}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.status.id_for_label }}">
+                            Status
+                        </label>
+
+                        {{ form.status }}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.due_date.id_for_label }}">
+                            Due Date
+                            <span>*</span>
+                        </label>
+
+                        {{ form.due_date }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+
+                <a href="{% url 'dashboard' %}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="save-btn">
+                    <span>✓</span>
+                    Save Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const projectSelect = document.getElementById("id_project");
+    const assignedToSelect = document.getElementById("id_assigned_to");
+
+    if (!projectSelect || !assignedToSelect) {
+        return;
+    }
+
+    projectSelect.addEventListener("change", function () {
+
+        const projectId = this.value;
+
+        // Clear current users
+        assignedToSelect.innerHTML = "";
+
+        if (!projectId) {
+
+            const option = document.createElement("option");
+
+            option.value = "";
+            option.textContent = "Select project first";
+
+            assignedToSelect.appendChild(option);
+
+            assignedToSelect.disabled = true;
+
+            return;
+        }
+
+        // Loading state
+        const loadingOption = document.createElement("option");
+
+        loadingOption.value = "";
+        loadingOption.textContent = "Loading team members...";
+
+        assignedToSelect.appendChild(loadingOption);
+
+        assignedToSelect.disabled = true;
+
+        fetch(
+            "{% url 'get_project_team_members' %}?project_id="
+            + encodeURIComponent(projectId)
+        )
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            assignedToSelect.innerHTML = "";
+
+            const defaultOption =
+                document.createElement("option");
+
+            defaultOption.value = "";
+            defaultOption.textContent =
+                "Select team member";
+
+            assignedToSelect.appendChild(defaultOption);
+
+            if (data.members.length === 0) {
+
+                const emptyOption =
+                    document.createElement("option");
+
+                emptyOption.value = "";
+                emptyOption.textContent =
+                    "No active team members assigned";
+
+                assignedToSelect.appendChild(emptyOption);
+
+            } else {
+
+                data.members.forEach(member => {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = member.id;
+
+                    option.textContent =
+                        member.name
+                        + " (" + member.role + ")";
+
+                    assignedToSelect.appendChild(option);
+                });
+            }
+
+            assignedToSelect.disabled = false;
+        })
+
+        .catch(error => {
+
+            console.error(
+                "Error loading project members:",
+                error
+            );
+
+            assignedToSelect.innerHTML = "";
+
+            const errorOption =
+                document.createElement("option");
+
+            errorOption.value = "";
+            errorOption.textContent =
+                "Unable to load team members";
+
+            assignedToSelect.appendChild(errorOption);
+
+            assignedToSelect.disabled = false;
+        });
+    });
+
+    // Disable initially if no project selected
+    if (!projectSelect.value) {
+        assignedToSelect.disabled = true;
+    }
+});
+</script>
+
+{% endblock %}

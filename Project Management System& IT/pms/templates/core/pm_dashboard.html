@@ -1,0 +1,428 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Manager Dashboard | Project Hub</title>
+
+    <link rel="stylesheet" href="{% static 'pm_dashboard.css' %}">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="pm-page">
+
+    <div class="pm-dashboard">
+
+        <!-- =====================================================
+             LEFT MANAGEMENT PANEL
+        ====================================================== -->
+
+        <section class="pm-hero">
+
+            <!-- Decorative circles -->
+            <div class="hero-circle hero-circle-one"></div>
+            <div class="hero-circle hero-circle-two"></div>
+            <div class="hero-circle hero-circle-three"></div>
+
+            <div class="hero-content">
+
+                <!-- Brand -->
+                <div class="pm-brand">
+                    <span class="brand-star">✦</span>
+                    <span>PM Console v2.4</span>
+                </div>
+
+                <!-- Heading -->
+                <div class="hero-title">
+
+                    <span class="eyebrow">
+                        PROJECT MANAGEMENT
+                    </span>
+
+                    <h1>
+                        Project<br>
+                        Management
+                    </h1>
+
+                    <p>
+                        Track team progress, allocate resources,
+                        and oversee project delivery milestones.
+                    </p>
+
+                </div>
+
+                <!-- Statistics -->
+                <div class="pm-stats">
+
+                    <div class="stat-box">
+
+                        <span class="stat-number">
+                            {{ active_projects|default:"0" }}
+                        </span>
+
+                        <span class="stat-label">
+                            ACTIVE PROJECTS
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-box">
+
+                        <span class="stat-number">
+                            {{ open_tasks|default:"0" }}
+                        </span>
+
+                        <span class="stat-label">
+                            OPEN TASKS
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Active status -->
+                <div class="management-status">
+
+                    <span class="status-dot"></span>
+
+                    <span>
+                        Management Active
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             RIGHT WORKSPACE
+        ====================================================== -->
+
+        <section class="pm-workspace">
+
+            <!-- TOP USER BAR -->
+
+            <header class="pm-header">
+
+                <div class="pm-user">
+
+                    <div class="pm-avatar">
+                        {% if request.user.full_name %}
+                            {{ request.user.full_name|first|upper }}
+                        {% else %}
+                            PM
+                        {% endif %}
+                    </div>
+
+                    <div class="pm-user-info">
+
+                        <span class="pm-role">
+                            PROJECT MANAGER
+                        </span>
+
+                        <strong>
+                            {{ request.user.email }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="logout-btn"
+                >
+                    Logout
+                </a>
+
+            </header>
+
+
+            <!-- WORKSPACE CONTENT -->
+
+            <main class="workspace-content">
+
+                <div class="workspace-heading">
+
+                    <span class="workspace-label">
+                        MANAGEMENT WORKSPACE
+                    </span>
+
+                    <h2>
+                        Manager Actions
+                    </h2>
+
+                    <p>
+                        Select an option below to manage projects,
+                        tasks, team assignments and delivery.
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     ACTION CARDS
+                ================================================== -->
+
+                <div class="action-list">
+
+
+                    <!-- CREATE PROJECT -->
+
+                    <a
+                        href="{% url 'project_add' %}"
+                        class="action-card"
+                    >
+
+                        <div class="action-left">
+
+                            <div class="action-icon green">
+                                +
+                            </div>
+
+                            <div class="action-content">
+
+                                <strong>
+                                    Create New Project
+                                </strong>
+
+                                <span>
+                                    Start and configure a new project
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <!-- CREATE TASK -->
+
+                    <a
+                        href="{% url 'task_add' %}"
+                        class="action-card"
+                    >
+
+                        <div class="action-left">
+
+                            <div class="action-icon blue">
+                                +
+                            </div>
+
+                            <div class="action-content">
+
+                                <strong>
+                                    Assign New Task
+                                </strong>
+
+                                <span>
+                                    Assign work to developers or testers
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <!-- PROJECTS -->
+
+                    <a
+                        href="{% url 'projects' %}"
+                        class="action-card"
+                    >
+
+                        <div class="action-left">
+
+                            <div class="action-icon purple">
+                                P
+                            </div>
+
+                            <div class="action-content">
+
+                                <strong>
+                                    View All Projects
+                                </strong>
+
+                                <span>
+                                    Monitor projects, deadlines and progress
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <!-- TASKS -->
+
+                    <a
+                        href="{% url 'tasks' %}"
+                        class="action-card"
+                    >
+
+                        <div class="action-left">
+
+                            <div class="action-icon orange">
+                                T
+                            </div>
+
+                            <div class="action-content">
+
+                                <strong>
+                                    Manage Tasks & Issues
+                                </strong>
+
+                                <span>
+                                    Track assignments, bugs and task status
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <!-- TEAM ACTIVITY -->
+
+                    <a
+                        href="{% url 'activity' %}"
+                        class="action-card"
+                    >
+
+                        <div class="action-left">
+
+                            <div class="action-icon cyan">
+                                A
+                            </div>
+
+                            <div class="action-content">
+
+                                <strong>
+                                    Team Activity
+                                </strong>
+
+                                <span>
+                                    Monitor recent team and project activity
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <!-- REPORTS -->
+
+                    <a
+                        href="{% url 'reports' %}"
+                        class="action-card"
+                    >
+
+                        <div class="action-left">
+
+                            <div class="action-icon red">
+                                R
+                            </div>
+
+                            <div class="action-content">
+
+                                <strong>
+                                    Reports & Analytics
+                                </strong>
+
+                                <span>
+                                    Review project performance and reports
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- =================================================
+                     DELIVERY INFORMATION
+                ================================================== -->
+
+                <div class="delivery-card">
+
+                    <div class="delivery-icon">
+                        ✓
+                    </div>
+
+                    <div class="delivery-content">
+
+                        <strong>
+                            Project Delivery
+                        </strong>
+
+                        <p>
+                            Keep your projects on schedule by monitoring
+                            assignments, deadlines, task progress,
+                            team activity and delivery milestones.
+                        </p>
+
+                    </div>
+
+                    <div class="delivery-badge">
+                        ACTIVE
+                    </div>
+
+                </div>
+
+            </main>
+
+        </section>
+
+    </div>
+
+</div>
+
+</body>
+</html>

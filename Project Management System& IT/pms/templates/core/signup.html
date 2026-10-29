@@ -1,0 +1,298 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Signup - Project Management</title>
+
+    <link rel="stylesheet" href="{% static 'signup.css' %}">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================================
+         HEADER / NAVIGATION
+    ================================= -->
+
+    <header class="navbar">
+
+        <div class="brand">
+            Project Management
+        </div>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'aboutus' %}">About Us</a>
+            <a href="{% url 'contactus' %}">Contact Us</a>
+            <a href="{% url 'login' %}">Login</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================================
+         MAIN SIGNUP SECTION
+    ================================= -->
+
+    <main class="split-container">
+
+
+        <!-- ================================
+             LEFT SIDE
+        ================================= -->
+
+        <section class="left-panel">
+
+            <!-- Background Overlay -->
+            <div class="left-overlay"></div>
+
+            <div class="left-content">
+
+                <!-- Logo -->
+                <div class="left-logo-wrapper">
+                    <img src="{% static 'logo1.jpg' %}"
+                         alt="Project Management Logo"
+                         class="left-logo">
+                </div>
+
+
+                <!-- Main Heading -->
+                <h1>Join Project Management</h1>
+
+                <p class="left-description">
+                    Create your account to collaborate, assign tasks,
+                    and track projects efficiently.
+                </p>
+
+
+                <!-- ================================
+                     FEATURES
+                ================================= -->
+
+                <div class="features">
+
+
+                    <!-- Feature 1 -->
+                    <div class="feature-item">
+
+                        <div class="feature-icon blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div class="feature-text">
+                            <h3>Team Collaboration</h3>
+                            <p>
+                                Work together seamlessly
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Divider -->
+                    <div class="feature-divider"></div>
+
+
+                    <!-- Feature 2 -->
+                    <div class="feature-item">
+
+                        <div class="feature-icon green">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <div class="feature-text">
+                            <h3>Task Tracking</h3>
+                            <p>
+                                Track tasks and projects easily
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Divider -->
+                    <div class="feature-divider"></div>
+
+
+                    <!-- Feature 3 -->
+                    <div class="feature-item">
+
+                        <div class="feature-icon purple">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <div class="feature-text">
+                            <h3>Secure &amp; Reliable</h3>
+                            <p>
+                                Your data is safe with us
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================
+                     SECURITY MESSAGE
+                ================================= -->
+
+                <div class="security-card">
+
+                    <div class="security-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div class="security-content">
+                        <h3>Secure. Reliable. Efficient.</h3>
+
+                        <p>
+                            Built for modern project teams.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================
+             RIGHT SIDE
+        ================================= -->
+
+        <section class="right-panel">
+
+            <div class="form-container">
+
+
+                <!-- ================================
+                     SIGNUP ICON
+                ================================= -->
+
+                <div class="signup-icon">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                </div>
+
+
+                <!-- ================================
+                     FORM HEADER
+                ================================= -->
+
+                <h2>Signup</h2>
+
+                <p class="subtitle">
+                    Fill in your details to create an account.
+                </p>
+
+
+                <!-- ================================
+                     DJANGO SIGNUP FORM
+                ================================= -->
+
+                <form method="POST"
+                      action="{% url 'signup' %}"
+                      class="signup-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- Form-wide Errors -->
+
+                    {% if form.non_field_errors %}
+
+                        <div class="form-error">
+
+                            {{ form.non_field_errors }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- ================================
+                         DYNAMIC DJANGO FORM FIELDS
+                         DATA REMAINS UNCHANGED
+                    ================================= -->
+
+                    {% for field in form %}
+
+                        <div class="input-group">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+
+                            <!-- Field Errors -->
+
+                            {% if field.errors %}
+
+                                <div class="field-error">
+                                    {{ field.errors|striptags }}
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- Django Field -->
+
+                            <div class="field-wrapper">
+
+                                {{ field }}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+
+                    <!-- ================================
+                         SIGNUP BUTTON
+                    ================================= -->
+
+                    <button type="submit" class="signup-btn">
+
+                        <span>Sign Up</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- ================================
+                     LOGIN REDIRECT
+                ================================= -->
+
+                <p class="login-redirect">
+
+                    Already have an account?
+
+                    <a href="{% url 'login' %}">
+                        Log in
+                    </a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+</body>
+</html>

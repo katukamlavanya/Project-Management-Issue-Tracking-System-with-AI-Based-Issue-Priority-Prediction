@@ -1,0 +1,509 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Control Panel</title>
+
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Common Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'dashboard.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-viewport">
+
+
+    <div class="dashboard-card">
+
+
+        <!-- =========================================
+             LEFT ADMIN HERO
+             ========================================= -->
+
+        <div class="left-hero admin-theme">
+
+
+            <!-- Decorative Circles -->
+
+            <div class="circle-1"></div>
+
+            <div class="circle-2"></div>
+
+
+            <!-- Brand -->
+
+            <div class="brand-badge">
+
+                <span>
+                    System Admin v2.4
+                </span>
+
+            </div>
+
+
+            <!-- Hero Content -->
+
+            <div class="hero-content">
+
+                <h1>
+                    Admin Command
+                </h1>
+
+                <p>
+                    Manage platform users, configure system
+                    settings, and inspect audit activity logs.
+                </p>
+
+            </div>
+
+
+            <!-- =====================================
+                 REAL DATABASE STATISTICS
+                 ===================================== -->
+
+            <div class="stats-grid">
+
+
+                <!-- Total Users -->
+
+                <div class="stat-card">
+
+                    <span class="stat-number">
+                        {{ total_users }}
+                    </span>
+
+                    <span class="stat-label">
+                        Total Users
+                    </span>
+
+                </div>
+
+
+                <!-- Total Projects -->
+
+                <div class="stat-card">
+
+                    <span class="stat-number">
+                        {{ total_projects }}
+                    </span>
+
+                    <span class="stat-label">
+                        Total Projects
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Status -->
+
+            <div class="hero-footer">
+
+                <span class="status-dot"></span>
+
+                <span>
+                    Admin Controls Active
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             RIGHT ADMIN PANEL
+             ========================================= -->
+
+        <div class="right-panel">
+
+
+            <!-- Profile Header -->
+
+            <div class="profile-header">
+
+
+                <div class="user-details">
+
+
+                    <div class="avatar">
+                        AD
+                    </div>
+
+
+                    <div class="user-meta">
+
+                        <span
+                            class="role-tag admin-role"
+                        >
+                            System Administrator
+                        </span>
+
+
+                        <span class="email-text">
+                            {{ request.user.email }}
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Logout -->
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="logout-btn"
+                >
+                    Logout
+                </a>
+
+
+            </div>
+
+
+
+            <!-- =====================================
+                 MAIN CONTENT
+                 ===================================== -->
+
+            <div class="main-content">
+
+
+                <div class="section-header">
+
+                    <h2>
+                        System Management
+                    </h2>
+
+                    <p>
+                        Access high-level system operations
+                        and monitor platform activity.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================
+                     SYSTEM STATISTICS
+                     ================================= -->
+
+                <div class="stats-grid admin-stats">
+
+
+                    <div class="stat-card">
+
+                        <span class="stat-number">
+                            {{ total_users }}
+                        </span>
+
+                        <span class="stat-label">
+                            Registered Users
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <span class="stat-number">
+                            {{ total_projects }}
+                        </span>
+
+                        <span class="stat-label">
+                            Projects
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <span class="stat-number">
+                            {{ total_tasks }}
+                        </span>
+
+                        <span class="stat-label">
+                            Total Tasks
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <span class="stat-number">
+                            {{ completed_tasks }}
+                        </span>
+
+                        <span class="stat-label">
+                            Completed Tasks
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================
+                     ACTIONS
+                     ================================= -->
+
+                <div class="action-grid">
+
+
+                    <!-- User Management -->
+
+                    <a
+                        href="{% url 'users' %}"
+                        class="action-card-link"
+                    >
+
+                        <span>
+                            Users
+                        </span>
+
+
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <polyline
+                                points="9 18 15 12 9 6"
+                            ></polyline>
+
+                        </svg>
+
+                    </a>
+
+
+
+                    <!-- Activity Logs -->
+
+                    <a
+                        href="{% url 'activity' %}"
+                        class="action-card-link"
+                    >
+
+                        <span>
+                           Activity Logs
+                        </span>
+
+
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <polyline
+                                points="9 18 15 12 9 6"
+                            ></polyline>
+
+                        </svg>
+
+                    </a>
+                    
+                    <a
+                        href="{% url 'projects' %}"
+                        class="action-card-link"
+                    >
+
+                        <span>
+                           Projects
+                        </span>
+                        
+
+
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <polyline
+                                points="9 18 15 12 9 6"
+                            ></polyline>
+
+                        </svg>
+
+                    </a>
+                    
+                    <a
+                        href="{% url 'tasks' %}"
+                        class="action-card-link"
+                    >
+
+                        <span>
+                           Tasks & Issues
+                        </span>
+
+
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <polyline
+                                points="9 18 15 12 9 6"
+                            ></polyline>
+
+                        </svg>
+
+                    </a>
+                    
+                    <a
+                        href="{% url 'notifications' %}"
+                        class="action-card-link"
+                    >
+
+                        <span>
+                           Notifications
+                        </span>
+
+
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <polyline
+                                points="9 18 15 12 9 6"
+                            ></polyline>
+
+                        </svg>
+
+                    </a>
+                    
+                    <a
+                        href="{% url 'reports' %}"
+                        class="action-card-link"
+                    >
+
+                        <span>
+                           Reports
+                        </span>
+
+
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+                            <polyline
+                                points="9 18 15 12 9 6"
+                            ></polyline>
+
+                        </svg>
+
+                    </a>
+
+
+
+                    <!-- Django Admin -->
+
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Footer -->
+
+            <div class="dashboard-footer">
+
+                <span>
+                    © 2026 Project Management System
+                </span>
+
+                <span>
+                    Admin Control Panel
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
+

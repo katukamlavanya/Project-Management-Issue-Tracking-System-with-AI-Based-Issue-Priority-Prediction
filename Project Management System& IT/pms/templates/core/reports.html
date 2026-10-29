@@ -1,0 +1,627 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reports & Analytics | Management System</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'reports.css' %}"
+    >
+
+</head>
+
+<body>
+
+<div class="reports-page">
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="reports-header">
+
+        <div>
+
+            <span class="eyebrow">
+                SYSTEM ANALYTICS
+            </span>
+
+            <h1>
+                Reports & Analytics
+            </h1>
+
+            <p>
+                Monitor project delivery, task performance,
+                team workload and unresolved issues.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         SUMMARY CARDS
+    ====================================================== -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+
+            <span class="summary-label">
+                TOTAL PROJECTS
+            </span>
+
+            <strong>
+                {{ total_projects }}
+            </strong>
+
+            <small>
+                {{ active_projects }} active
+            </small>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <span class="summary-label">
+                TOTAL TASKS
+            </span>
+
+            <strong>
+                {{ total_tasks }}
+            </strong>
+
+            <small>
+                {{ completed_tasks }} completed
+            </small>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <span class="summary-label">
+                COMPLETION RATE
+            </span>
+
+            <strong>
+                {{ completion_rate }}%
+            </strong>
+
+            <small>
+                Overall task completion
+            </small>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <span class="summary-label">
+                UNRESOLVED ISSUES
+            </span>
+
+            <strong>
+                {{ unresolved_issues }}
+            </strong>
+
+            <small>
+                {{ critical_issues }} critical
+            </small>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PROJECT REPORT
+    ====================================================== -->
+
+    <section class="report-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    PROJECTS
+                </span>
+
+                <h2>
+                    Project Overview
+                </h2>
+
+            </div>
+
+            <a
+                href="{% url 'projects' %}"
+                class="outline-btn"
+            >
+                View Projects →
+            </a>
+
+        </div>
+
+
+        <div class="metric-grid">
+
+            <div class="metric">
+                <span>Active</span>
+                <strong>{{ active_projects }}</strong>
+            </div>
+
+            <div class="metric">
+                <span>Planning</span>
+                <strong>{{ planning_projects }}</strong>
+            </div>
+
+            <div class="metric">
+                <span>Completed</span>
+                <strong>{{ completed_projects }}</strong>
+            </div>
+
+            <div class="metric danger">
+                <span>Overdue</span>
+                <strong>{{ overdue_projects }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         TASK PERFORMANCE
+    ====================================================== -->
+
+    <section class="report-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    TASKS
+                </span>
+
+                <h2>
+                    Task Performance
+                </h2>
+
+            </div>
+
+            <a
+                href="{% url 'tasks' %}"
+                class="outline-btn"
+            >
+                View Tasks →
+            </a>
+
+        </div>
+
+
+        <div class="metric-grid">
+
+            <div class="metric">
+                <span>To Do</span>
+                <strong>{{ todo_tasks }}</strong>
+            </div>
+
+            <div class="metric">
+                <span>In Progress</span>
+                <strong>{{ in_progress_tasks }}</strong>
+            </div>
+
+            <div class="metric">
+                <span>In Review</span>
+                <strong>{{ review_tasks }}</strong>
+            </div>
+
+            <div class="metric success">
+                <span>Completed</span>
+                <strong>{{ completed_tasks }}</strong>
+            </div>
+
+            <div class="metric danger">
+                <span>Overdue</span>
+                <strong>{{ overdue_tasks }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         TEAM PERFORMANCE
+    ====================================================== -->
+
+    <section class="report-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    TEAM
+                </span>
+
+                <h2>
+                    Team Performance
+                </h2>
+
+            </div>
+
+            <a
+                href="{% url 'users' %}"
+                class="outline-btn"
+            >
+                View Team →
+            </a>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Member</th>
+                        <th>Role</th>
+                        <th>Assigned</th>
+                        <th>Completed</th>
+                        <th>Pending</th>
+                        <th>In Review</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for member in team_performance %}
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ member.user.full_name|default:member.user.email }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ member.user.role }}
+                        </td>
+
+                        <td>
+                            {{ member.assigned }}
+                        </td>
+
+                        <td>
+                            {{ member.completed }}
+                        </td>
+
+                        <td>
+                            {{ member.pending }}
+                        </td>
+
+                        <td>
+                            {{ member.in_review }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No team performance data available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ISSUES
+    ====================================================== -->
+
+    <section class="report-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    QUALITY
+                </span>
+
+                <h2>
+                    Issues & Bugs
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="metric-grid">
+
+            <div class="metric">
+                <span>Total Issues</span>
+                <strong>{{ total_issues }}</strong>
+            </div>
+
+            <div class="metric">
+                <span>Unresolved</span>
+                <strong>{{ unresolved_issues }}</strong>
+            </div>
+
+            <div class="metric success">
+                <span>Resolved</span>
+                <strong>{{ resolved_issues }}</strong>
+            </div>
+
+            <div class="metric danger">
+                <span>Critical</span>
+                <strong>{{ critical_issues }}</strong>
+            </div>
+
+            <div class="metric">
+                <span>High Severity</span>
+                <strong>{{ high_issues }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         DEADLINE REPORT
+    ====================================================== -->
+
+    <section class="report-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    DELIVERY
+                </span>
+
+                <h2>
+                    Deadline Report
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="deadline-columns">
+
+            <div>
+
+                <h3>
+                    Overdue Tasks
+                </h3>
+
+                {% for task in overdue_task_list %}
+
+                    <div class="deadline-item">
+
+                        <div>
+
+                            <strong>
+                                {{ task.title }}
+                            </strong>
+
+                            <small>
+                                Due {{ task.due_date }}
+                            </small>
+
+                        </div>
+
+                        <span class="danger-badge">
+                            Overdue
+                        </span>
+
+                    </div>
+
+                {% empty %}
+
+                    <p class="empty">
+                        No overdue tasks.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Upcoming Deadlines
+                </h3>
+
+                {% for task in upcoming_tasks %}
+
+                    <div class="deadline-item">
+
+                        <div>
+
+                            <strong>
+                                {{ task.title }}
+                            </strong>
+
+                            <small>
+                                Due {{ task.due_date }}
+                            </small>
+
+                        </div>
+
+                        <span class="date-badge">
+                            Upcoming
+                        </span>
+
+                    </div>
+
+                {% empty %}
+
+                    <p class="empty">
+                        No upcoming deadlines.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ACTIVITY
+    ====================================================== -->
+
+    <section class="report-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    AUDIT
+                </span>
+
+                <h2>
+                    Recent Team Activity
+                </h2>
+
+            </div>
+
+            <a
+                href="{% url 'activity' %}"
+                class="outline-btn"
+            >
+                View Activity →
+            </a>
+
+        </div>
+
+
+        <div class="activity-list">
+
+            {% for activity in recent_activity %}
+
+            <div class="activity-row">
+
+                <div class="activity-icon">
+                    {{ activity.action|first }}
+                </div>
+
+                <div class="activity-content">
+
+                    <strong>
+                        {{ activity.action }}
+                    </strong>
+
+                    <p>
+                        {{ activity.details }}
+                    </p>
+
+                    <small>
+                        {{ activity.generated_at }}
+                    </small>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state">
+                No recent activity recorded.
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         EXPORTS
+    ====================================================== -->
+
+    <section class="export-section">
+
+        <div>
+
+            <span class="section-label">
+                EXPORT
+            </span>
+
+            <h2>
+                Export Reports
+            </h2>
+
+            <p>
+                Download system records for further analysis.
+            </p>
+
+        </div>
+
+        <div class="export-actions">
+
+            <a
+                href="{% url 'export_tasks_csv' %}"
+                class="export-btn"
+            >
+                Export Tasks CSV
+            </a>
+
+            <a
+                href="{% url 'export_projects_pdf' %}"
+                class="export-btn"
+            >
+                Export Project PDF
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

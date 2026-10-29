@@ -1,0 +1,726 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HTML & BODY
+========================================================= */
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #111827;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+    height: 90px;
+
+    background: #24438d;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 48px;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+    color: #ffffff;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #dbeafe;
+}
+
+.nav-links a.active {
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   MAIN CONTACT PAGE
+========================================================= */
+
+.contact-page {
+    width: 100%;
+
+    min-height: calc(100vh - 90px);
+
+    display: grid;
+
+    grid-template-columns: 51% 49%;
+}
+
+
+/* =========================================================
+   LEFT GRADIENT SECTION
+========================================================= */
+
+.left-section {
+    min-height: calc(100vh - 90px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #7614d8 0%,
+            #513ce5 50%,
+            #2878f5 100%
+        );
+
+    color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 60px 70px;
+}
+
+
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
+
+.left-content {
+    width: 100%;
+
+    max-width: 600px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   LEFT MAIN TITLE
+========================================================= */
+
+.left-content h1 {
+    font-size: 32px;
+
+    line-height: 1.3;
+
+    font-weight: 800;
+
+    margin-bottom: 42px;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   GET IN TOUCH
+========================================================= */
+
+.left-content h2 {
+    font-size: 30px;
+
+    font-weight: 700;
+
+    margin-bottom: 20px;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   LEFT DESCRIPTION
+========================================================= */
+
+.left-description {
+    max-width: 520px;
+
+    margin: 0 auto 38px;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   CONTACT DETAILS
+========================================================= */
+
+.contact-details {
+    width: 100%;
+
+    max-width: 480px;
+
+    margin: 0 auto;
+
+    text-align: left;
+}
+
+
+/* =========================================================
+   DETAIL ROW
+========================================================= */
+
+.detail {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 20px;
+
+    padding: 10px 8px;
+
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.icon {
+    width: 46px;
+
+    height: 46px;
+
+    min-width: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    border-radius: 8px;
+
+    font-size: 20px;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   SYSTEM STATUS ICON
+========================================================= */
+
+.status-icon {
+    font-size: 22px;
+
+    color: #a7f3d0;
+}
+
+
+/* =========================================================
+   DETAIL CONTENT
+========================================================= */
+
+.detail-content h3 {
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    margin-bottom: 4px;
+}
+
+.detail-content p {
+    color: #edf2ff;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   RIGHT WHITE SECTION
+========================================================= */
+
+.right-section {
+    min-height: calc(100vh - 90px);
+
+    background: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 60px 80px;
+}
+
+
+/* =========================================================
+   FORM BOX
+========================================================= */
+
+.form-box {
+    width: 100%;
+
+    max-width: 500px;
+}
+
+
+/* =========================================================
+   FORM HEADING
+========================================================= */
+
+.form-box h1 {
+    text-align: center;
+
+    color: #111111;
+
+    font-size: 36px;
+
+    font-weight: 700;
+
+    margin-bottom: 16px;
+}
+
+
+/* =========================================================
+   FORM DESCRIPTION
+========================================================= */
+
+.form-text {
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+form {
+    width: 100%;
+}
+
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.form-group label {
+    display: block;
+
+    color: #111827;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    margin-bottom: 7px;
+}
+
+
+/* =========================================================
+   INPUT / SELECT / TEXTAREA
+========================================================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    border: 1px solid #cfd4dc;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #111111;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 15px;
+
+    outline: none;
+
+    padding: 12px 14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================================
+   INPUT & SELECT HEIGHT
+========================================================= */
+
+.form-group input,
+.form-group select {
+    height: 48px;
+}
+
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.form-group textarea {
+    min-height: 110px;
+
+    resize: vertical;
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9ca3af;
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2878f5;
+
+    box-shadow:
+        0 0 0 3px rgba(40, 120, 245, 0.10);
+}
+
+
+/* =========================================================
+   SEND BUTTON
+========================================================= */
+
+button {
+    width: 100%;
+
+    height: 44px;
+
+    margin-top: 5px;
+
+    background: #2878f5;
+
+    color: #ffffff;
+
+    border: none;
+
+    border-radius: 5px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* =========================================================
+   BUTTON HOVER
+========================================================= */
+
+button:hover {
+    background: #1765dc;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 0 30px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .left-section {
+        padding: 50px 35px;
+    }
+
+    .right-section {
+        padding: 50px 35px;
+    }
+
+    .left-content h1 {
+        font-size: 28px;
+    }
+
+    .left-content h2 {
+        font-size: 26px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: auto;
+
+        padding: 20px;
+
+        flex-direction: column;
+
+        gap: 18px;
+    }
+
+
+    .brand {
+        font-size: 24px;
+    }
+
+
+    .nav-links {
+        width: 100%;
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 14px;
+    }
+
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+
+    /* Change two columns to one */
+
+    .contact-page {
+        grid-template-columns: 1fr;
+    }
+
+
+    .left-section {
+        min-height: auto;
+
+        padding: 70px 25px;
+    }
+
+
+    .right-section {
+        min-height: auto;
+
+        padding: 70px 25px;
+    }
+
+
+    .left-content h1 {
+        font-size: 27px;
+
+        margin-bottom: 35px;
+    }
+
+
+    .left-content h2 {
+        font-size: 25px;
+    }
+
+
+    .left-description {
+        font-size: 15px;
+    }
+
+
+    .form-box h1 {
+        font-size: 30px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 18px 15px;
+    }
+
+
+    .brand {
+        font-size: 21px;
+    }
+
+
+    .nav-links {
+        gap: 10px;
+    }
+
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+
+    .left-section {
+        padding: 55px 18px;
+    }
+
+
+    .right-section {
+        padding: 55px 18px;
+    }
+
+
+    .left-content h1 {
+        font-size: 23px;
+    }
+
+
+    .left-content h2 {
+        font-size: 23px;
+    }
+
+
+    .left-description {
+        font-size: 14px;
+    }
+
+
+    .detail-content p {
+        font-size: 13px;
+    }
+
+}
+/* =========================================================
+   CLIENT THEME DETAILS
+   ========================================================= */
+
+.client-role {
+    color: #d97706;
+}
+
+
+/* Client avatar */
+
+.client-theme ~ .right-panel .avatar {
+    background: #fff7ed;
+    color: #d97706;
+    border-color: #fed7aa;
+}
+
+
+/* Client action arrows */
+
+.client-theme ~ .right-panel .action-card-link::after {
+    background: #fff7ed;
+    color: #d97706;
+}
+
+
+.client-theme ~ .right-panel .action-card-link:hover {
+    border-color: #fed7aa;
+}
+
+
+.client-theme ~ .right-panel .action-card-link:hover::after {
+    background: #d97706;
+    color: #ffffff;
+}

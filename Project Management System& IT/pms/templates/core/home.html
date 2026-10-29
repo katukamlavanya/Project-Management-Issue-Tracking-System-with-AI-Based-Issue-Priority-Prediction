@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Project Management System</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="brand">
+            <img src="{% static 'logo.jpg' %}" alt="Logo" class="logo">
+            <div class="brand-text">
+                <span class="brand-title">SYNCFRAME</span>
+                <span class="brand-subtitle">Project Suite</span>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <a href="{% url 'aboutus' %}" class="nav-item">About Us</a>
+            <a href="{% url 'contactus' %}" class="nav-item">Contact Us</a>
+            <a href="{% url 'login' %}" class="nav-item">Login</a>
+            <a href="{% url 'signup' %}" class="nav-item">Sign Up</a>
+            <a href="{% url 'dashboard' %}" class="nav-item">Dashboard</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>LEADING THE FUTURE OF<br>PROJECT MANAGEMENT</h1>
+            <p>Advanced planning, seamless tracking, and effortless issue resolution for agile teams.</p>
+            
+            <div class="hero-buttons">
+                <a href="{% url 'signup' %}" class="btn-primary">Get Started</a>
+                <a href="{% url 'aboutus' %}" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Preview Cards Below Hero -->
+    <section class="features-preview" id="features">
+        <div class="card">
+            <h3>Features</h3>
+            <p>Discover real-time tracking, custom workflows, and sprint management tools.</p>
+        </div>
+        <div class="card">
+            <h3>Benefits</h3>
+            <p>Accelerate project delivery and enhance cross-team collaboration effortlessly.</p>
+        </div>
+        <div class="card">
+            <h3>Pricing</h3>
+            <p>Flexible plans tailored for small teams, scaling startups, and enterprise organizations.</p>
+        </div>
+    </section>
+
+</body>
+</html>

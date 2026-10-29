@@ -1,0 +1,547 @@
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #222;
+    line-height: 1.7;}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 72px;
+
+    background: #eae5e5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 32px;
+
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+}
+
+
+/* LOGO */
+
+/* LOGO */
+/* ================================
+   BRAND / LOGO
+================================ */
+
+.brand {
+    display: flex;
+    align-items: center;
+    height: 50px;
+}
+
+.logo {
+    height: 20px;
+    width:auto;
+    object-fit: contain;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    margin-left: 8px;
+}
+
+.brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f3c88;
+}
+
+.brand-subtitle {
+    font-size: 10px;
+    color: #64748b;
+}
+
+
+/* NAVIGATION LINKS */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-item {
+    color: #223143;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+    color: #38bdf8;
+}
+
+.btn-login {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 22px;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+    border-color: #38bdf8;
+    color: #38bdf8;
+}
+
+
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #1f3c88,
+        #3157b7
+    );
+
+    color: #ffffff;
+
+    padding: 85px 7%;
+
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 900px;
+
+    margin: auto;
+}
+
+.hero h1 {
+    font-size: 44px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 800px;
+
+    margin: auto;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    opacity: 0.95;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.container {
+    width: 86%;
+
+    max-width: 1150px;
+
+    margin: 55px auto;
+}
+.hero img{
+    max-width: 250px;
+    height: auto;
+    width:100%;
+    display: block;
+    margin: 0 auto 20px auto;
+
+}
+
+
+/* =========================================================
+   CONTENT SECTIONS
+========================================================= */
+
+.content-section {
+    background: #ffffff;
+
+    padding: 40px;
+
+    margin-bottom: 30px;
+
+    border-radius: 12px;
+
+    border: 1px solid #e7eaf0;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.content-section h2 {
+    color: #1f3c88;
+
+    font-size: 27px;
+
+    margin-bottom: 20px;
+}
+
+.content-section p {
+    color: #555;
+
+    font-size: 16px;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   FEATURES GRID
+========================================================= */
+
+.features-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+
+    margin-top: 25px;
+}
+
+
+/* FEATURE CARD */
+
+.feature-card {
+    background: #f8faff;
+
+    padding: 28px 24px;
+
+    border: 1px solid #e3e8f2;
+
+    border-radius: 10px;
+
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #e9efff;
+
+    color: #1f3c88;
+
+    border-radius: 8px;
+
+    font-size: 22px;
+
+    margin-bottom: 16px;
+}
+
+.feature-card h3 {
+    color: #1f3c88;
+
+    font-size: 18px;
+
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 14px;
+
+    color: #666;
+
+    margin-bottom: 0;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   OBJECTIVES
+========================================================= */
+
+.objectives {
+    padding-left: 22px;
+
+    margin-top: 10px;
+}
+
+.objectives li {
+    color: #555;
+
+    margin-bottom: 12px;
+
+    padding-left: 5px;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   TECHNOLOGY
+========================================================= */
+
+.technology-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.technology-list span {
+    background: #eef3ff;
+
+    color: #1f3c88;
+
+    padding: 9px 17px;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   CALL TO ACTION
+========================================================= */
+
+.cta-section {
+    text-align: center;
+
+    background: #eef3ff;
+
+    padding: 50px 30px;
+
+    border-radius: 12px;
+
+    margin-bottom: 50px;
+
+    border: 1px solid #dce5ff;
+}
+
+.cta-section h2 {
+    color: #1f3c88;
+
+    font-size: 28px;
+
+    margin-bottom: 12px;
+}
+
+.cta-section p {
+    color: #555;
+
+    max-width: 700px;
+
+    margin: 0 auto 25px;
+}
+
+
+/* CTA BUTTON */
+
+.cta-button {
+    display: inline-block;
+
+    background: #1f3c88;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    padding: 12px 26px;
+
+    border-radius: 6px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+    background: #162d68;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    background: #17213a;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    padding: 35px 7%;
+}
+
+.footer-links {
+    margin-bottom: 16px;
+}
+
+.footer-links a {
+    color: #ffffff;
+
+    text-decoration: none;
+
+    margin: 0 12px;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #b9c9ff;
+}
+
+footer p {
+    font-size: 13px;
+
+    color: #cbd0dc;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 15px 5%;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 15px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 15px 4%;
+    }
+
+    .logo a {
+        font-size: 18px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 60px 5%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .container {
+        width: 92%;
+
+        margin: 35px auto;
+    }
+
+    .content-section {
+        padding: 25px 20px;
+    }
+
+    .content-section h2 {
+        font-size: 23px;
+    }
+
+    .content-section p {
+        font-size: 14px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-section {
+        padding: 35px 20px;
+    }
+
+    .cta-section h2 {
+        font-size: 23px;
+    }
+
+    .footer-links a {
+        display: inline-block;
+
+        margin: 5px 8px;
+    }
+
+}

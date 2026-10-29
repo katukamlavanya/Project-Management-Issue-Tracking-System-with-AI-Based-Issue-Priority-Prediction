@@ -1,0 +1,333 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}
+Notifications | Project Hub
+{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'notifications.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="notifications-page">
+
+    <!-- =====================================================
+         PAGE HEADER
+         ===================================================== -->
+
+    <div class="notifications-header">
+
+        <div class="notifications-heading">
+
+            <span class="notifications-label">
+                NOTIFICATION CENTER
+            </span>
+
+            <h1 class="notifications-title">
+                Notifications
+            </h1>
+
+            <p class="notifications-subtitle">
+                Stay updated with task assignments, QA reviews,
+                bugs, and project activity.
+            </p>
+
+        </div>
+
+
+        {% if unread_count %}
+
+            <a
+                href="{% url 'mark_all_notifications_read' %}"
+                class="mark-all-btn"
+            >
+                Mark all as read
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         NOTIFICATION SUMMARY
+         ===================================================== -->
+
+    <div class="notification-summary">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                🔔
+            </div>
+
+            <div class="summary-info">
+
+                <span class="summary-label">
+                    Total Notifications
+                </span>
+
+                <strong class="summary-value">
+                    {{ notifications|length }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon unread-summary-icon">
+                ●
+            </div>
+
+            <div class="summary-info">
+
+                <span class="summary-label">
+                    Unread Notifications
+                </span>
+
+                <strong class="summary-value">
+                    {{ unread_count }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NOTIFICATION LIST
+         ===================================================== -->
+
+    {% if notifications %}
+
+        <div class="notification-list">
+
+            {% for notification in notifications %}
+
+                <div
+                    class="notification-card
+                    {% if not notification.is_read %}
+                        unread
+                    {% endif %}"
+                >
+
+                    <!-- NOTIFICATION ICON -->
+
+                    <div class="notification-icon">
+
+                        {% if notification.notification_type == "Task Assigned" %}
+
+                            📋
+
+                        {% elif notification.notification_type == "Bug" %}
+
+                            🐞
+
+                        {% elif notification.notification_type == "QA Review" %}
+
+                            🔍
+
+                        {% elif notification.notification_type == "Project" %}
+
+                            📁
+
+                        {% else %}
+
+                            🔔
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- NOTIFICATION CONTENT -->
+
+                    <div class="notification-content">
+
+                        <div class="notification-top">
+
+                            <div class="notification-heading-row">
+
+                                <span class="notification-type">
+                                    {{ notification.notification_type }}
+                                </span>
+
+                                {% if not notification.is_read %}
+
+                                    <span class="unread-label">
+                                        NEW
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <span class="notification-time">
+                                {{ notification.created_at|timesince }} ago
+                            </span>
+
+                        </div>
+
+
+                        <p class="notification-message">
+                            {{ notification.message }}
+                        </p>
+
+
+                        <!-- META INFORMATION -->
+
+                        <div class="notification-meta">
+
+                            {% if notification.sender %}
+
+                                <span class="meta-item">
+
+                                    <span class="meta-label">
+                                        From:
+                                    </span>
+
+                                    <span class="meta-value">
+
+                                        {% if notification.sender.full_name %}
+
+                                            {{ notification.sender.full_name }}
+
+                                        {% else %}
+
+                                            {{ notification.sender.email }}
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </span>
+
+
+                                {% if notification.sender.role %}
+
+                                    <span class="meta-item">
+
+                                        <span class="meta-value">
+                                            {{ notification.sender.role }}
+                                        </span>
+
+                                    </span>
+
+                                {% endif %}
+
+                            {% endif %}
+
+
+                            {% if notification.project %}
+
+                                <span class="meta-item">
+
+                                    <span class="meta-label">
+                                        Project:
+                                    </span>
+
+                                    <span class="meta-value">
+                                        {{ notification.project.project_name }}
+                                    </span>
+
+                                </span>
+
+                            {% endif %}
+
+
+                            {% if notification.task %}
+
+                                <span class="meta-item">
+
+                                    <span class="meta-label">
+                                        Task:
+                                    </span>
+
+                                    <span class="meta-value">
+                                        {{ notification.task.title }}
+                                    </span>
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTION -->
+
+                    <div class="notification-actions">
+
+                        {% if not notification.is_read %}
+
+                            <a
+                                href="{% url 'mark_notification_read' notification.id %}"
+                                class="read-btn"
+                            >
+                                View
+                            </a>
+
+                        {% else %}
+
+                            {% if notification.task %}
+
+                                <a
+                                    href="{% url 'task_detail' notification.task.pk %}"
+                                    class="read-btn"
+                                >
+                                    Open
+                                </a>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+        <!-- =================================================
+             EMPTY STATE
+             ================================================= -->
+
+        <div class="empty-notifications">
+
+            <div class="empty-icon">
+                🔔
+            </div>
+
+            <h3>
+                No notifications
+            </h3>
+
+            <p>
+                You're all caught up.
+                New task and project updates will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

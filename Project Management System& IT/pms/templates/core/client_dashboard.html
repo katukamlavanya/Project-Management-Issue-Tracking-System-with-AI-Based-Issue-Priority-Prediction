@@ -1,0 +1,263 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Client Portal | Project Management</title>
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Common Dashboard CSS -->
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+
+</head>
+
+
+<body>
+
+    <div class="app-viewport">
+
+        <div class="dashboard-card">
+
+
+            <!-- =================================================
+                 LEFT CLIENT HERO
+                 ================================================= -->
+
+            <div class="left-hero client-theme">
+
+                <!-- Decorative Elements -->
+                <div class="circle-1"></div>
+                <div class="circle-2"></div>
+
+
+                <!-- Brand -->
+                <div class="brand-badge">
+                    <span>Client Portal v2.4</span>
+                </div>
+
+
+                <!-- Hero Content -->
+                <div class="hero-content">
+
+                    <h1>
+                        Client Overview
+                    </h1>
+
+                    <p>
+                        Monitor project roadmaps, track milestone
+                        deliverables, and review project progress
+                        from one convenient dashboard.
+                    </p>
+
+                </div>
+
+
+                <!-- Statistics -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <span class="stat-number">
+            {{ active_projects }}
+        </span>
+        <span class="stat-label">
+            Active Projects
+        </span>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-number">
+            {{ completion_percentage }}%
+        </span>
+        <span class="stat-label">
+            Overall Completion
+        </span>
+    </div>
+
+</div>
+
+                <!-- Connection Status -->
+                <div class="hero-footer">
+
+                    <span class="status-dot"></span>
+
+                    <span>
+                        Client View Connected
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RIGHT CLIENT PANEL
+                 ================================================= -->
+
+            <div class="right-panel">
+
+
+                <!-- Profile Header -->
+                <div class="profile-header">
+
+                    <div class="user-details">
+
+                        <div class="avatar">
+                            CL
+                        </div>
+
+
+                        <div class="user-meta">
+
+                            <span class="role-tag client-role">
+                                Client Account
+                            </span>
+
+                            <span class="email-text">
+                                {{ request.user.email }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Logout -->
+                    <a
+                        href="{% url 'logout' %}"
+                        class="logout-btn"
+                    >
+                        Logout
+                    </a>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MAIN CONTENT
+                     ================================================= -->
+
+                <div class="main-content">
+
+
+                    <!-- Section Heading -->
+                    <div class="section-header">
+
+                        <h2>
+                            Project Deliverables
+                        </h2>
+
+                        <p>
+                            Track current project status,
+                            contracted projects and milestone reports.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Action Links -->
+                    <div class="action-grid">
+
+
+                        <!-- Projects -->
+                        <a
+                            href="{% url 'projects' %}"
+                            class="action-card-link"
+                        >
+
+                            <span>
+                                View Contracted Projects
+                            </span>
+
+                            <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <polyline points="9 18 15 12 9 6">
+                                </polyline>
+                            </svg>
+
+                        </a>
+
+
+
+                        <!-- Reports -->
+                        <a
+                            href="{% url 'reports' %}"
+                            class="action-card-link"
+                        >
+
+                            <span>
+                                Download Milestone Reports
+                            </span>
+
+                            <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <polyline points="9 18 15 12 9 6">
+                                </polyline>
+                            </svg>
+
+                        </a>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     FOOTER
+                     ================================================= -->
+
+                <div class="dashboard-footer">
+
+                    <span>
+                        © 2026 Project Management System
+                    </span>
+
+                    <span>
+                        Client Portal
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>
+```

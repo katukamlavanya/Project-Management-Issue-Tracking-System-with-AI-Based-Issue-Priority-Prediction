@@ -1,0 +1,475 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Tester Tasks | Project Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'tester_tasks.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="tester-tasks-page">
+
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
+
+    <div class="tasks-header">
+
+        <div class="header-content">
+
+            <a href="{% url 'tester_dashboard' %}" class="back-link">
+                ← Tester Dashboard
+            </a>
+
+            <span class="page-label">
+                QUALITY ASSURANCE
+            </span>
+
+            <h1>
+                Tasks &amp; Testing
+            </h1>
+
+            <p>
+                Review your assigned tasks and open developer
+                submissions that are ready for testing.
+            </p>
+
+        </div>
+
+
+        <div class="header-summary">
+
+            <span>
+                TESTING QUEUE
+            </span>
+
+            <strong>
+                {{ tasks|length }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         INFO BAR
+    ====================================================== -->
+
+    <div class="info-bar">
+
+        <div class="info-content">
+
+            <strong>
+                Testing Workspace
+            </strong>
+
+            <span>
+                Open a task to review requirements, developer
+                comments, attachments, and testing status.
+            </span>
+
+        </div>
+
+        <a
+            href="{% url 'tester_dashboard' %}"
+            class="dashboard-link"
+        >
+            Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         TASK LIST
+    ====================================================== -->
+
+    <section class="tasks-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <span class="section-label">
+                    WORKSPACE
+                </span>
+
+                <h2>
+                    Testing Tasks
+                </h2>
+
+            </div>
+
+            <span class="task-count">
+                {{ tasks|length }} Tasks
+            </span>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Task
+                        </th>
+
+                        <th>
+                            Project
+                        </th>
+
+                        <th>
+                            Developer
+                        </th>
+
+                        <th>
+                            Type
+                        </th>
+
+                        <th>
+                            Priority
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Due Date
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for task in tasks %}
+
+                    <tr>
+
+                        <!-- TASK -->
+
+                        <td>
+
+                            <div class="task-title">
+
+                                <strong>
+                                    {{ task.title }}
+                                </strong>
+
+                                <small>
+                                    #TASK-{{ task.task_id }}
+                                </small>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- PROJECT -->
+
+                        <td>
+
+                            {% if task.project %}
+
+                                <span class="project-name">
+                                    {{ task.project.project_name }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="muted">
+                                    No Project
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- DEVELOPER -->
+
+                        <td>
+
+                            {% if task.assigned_to %}
+
+                                <div class="developer-name">
+
+                                    <span class="developer-avatar">
+                                        {{ task.assigned_to.full_name|default:task.assigned_to.email|first|upper }}
+                                    </span>
+
+                                    <span>
+                                        {{ task.assigned_to.full_name|default:task.assigned_to.email }}
+                                    </span>
+
+                                </div>
+
+                            {% else %}
+
+                                <span class="muted">
+                                    Unassigned
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- TASK TYPE -->
+
+                        <td>
+
+                            {% if task.task_type == 'Issue' %}
+
+                                <span class="type-badge issue">
+                                    Issue
+                                </span>
+
+                            {% else %}
+
+                                <span class="type-badge task">
+                                    Task
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- PRIORITY -->
+
+                        <td>
+
+                            <span class="priority-badge priority-{{ task.priority|lower }}">
+                                {{ task.priority }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            <span class="status-badge status-{{ task.status|lower|cut:' ' }}">
+                                {{ task.status }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- DUE DATE -->
+
+                        <td>
+
+                            {% if task.due_date %}
+
+                                <span class="due-date">
+                                    {{ task.due_date|date:"M d, Y" }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="muted">
+                                    —
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td>
+
+                            <a
+                                href="{% url 'task_detail' pk=task.task_id %}"
+                                class="review-btn"
+                            >
+                                Review
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="empty-cell"
+                        >
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+                                    ✓
+                                </div>
+
+                                <h3>
+                                    No Tasks Assigned
+                                </h3>
+
+                                <p>
+                                    There are currently no tasks
+                                    assigned to you for testing.
+                                </p>
+
+                                <a
+                                    href="{% url 'tester_dashboard' %}"
+                                    class="empty-btn"
+                                >
+                                    Back to Dashboard
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         TESTING GUIDANCE
+    ====================================================== -->
+
+    <section class="guidance-card">
+
+        <div class="guidance-header">
+
+            <span class="section-label">
+                QA PROCESS
+            </span>
+
+            <h2>
+                Testing Workflow
+            </h2>
+
+        </div>
+
+
+        <div class="guidance-grid">
+
+            <div class="guidance-item">
+
+                <div class="guidance-number">
+                    1
+                </div>
+
+                <div>
+
+                    <strong>
+                        Open the Task
+                    </strong>
+
+                    <p>
+                        Review the task description,
+                        requirements, and assigned developer.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="guidance-item">
+
+                <div class="guidance-number">
+                    2
+                </div>
+
+                <div>
+
+                    <strong>
+                        Review Evidence
+                    </strong>
+
+                    <p>
+                        Check developer comments,
+                        screenshots, documents, and attachments.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="guidance-item">
+
+                <div class="guidance-number">
+                    3
+                </div>
+
+                <div>
+
+                    <strong>
+                        Test the Implementation
+                    </strong>
+
+                    <p>
+                        Verify that the implementation satisfies
+                        the task requirements.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="guidance-item">
+
+                <div class="guidance-number">
+                    4
+                </div>
+
+                <div>
+
+                    <strong>
+                        Submit QA Result
+                    </strong>
+
+                    <p>
+                        Approve the task when testing passes or
+                        return it to development when a defect is found.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</div>
+
+{% endblock %}

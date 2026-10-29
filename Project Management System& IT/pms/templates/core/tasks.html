@@ -1,0 +1,485 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Tasks & Issues | Project Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'tasks.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="tasks-page">
+
+    <!-- ========================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ========================================= -->
+
+    <div class="tasks-header">
+
+        <div class="header-left">
+
+            <span class="page-label">
+                PROJECT MANAGEMENT
+            </span>
+
+            <h1>
+                Tasks & Issues
+            </h1>
+
+            <p>
+                Track work, report issues, and monitor task progress
+                across your assigned projects.
+            </p>
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- ADD TASK / ISSUE -->
+        <!-- CLIENT + ADMIN -->
+        <!-- ========================================= -->
+
+        <div class="header-actions">
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- INFORMATION CARDS -->
+    <!-- ========================================= -->
+
+    <div class="task-info-cards">
+
+
+        <!-- CARD 1 -->
+
+        <div class="task-info-card">
+
+            <div class="info-icon purple">
+                !
+            </div>
+
+            <div>
+
+                <strong>
+                    Report Issues
+                </strong>
+
+                <span>
+                    Report bugs or problems found in your project.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 2 -->
+
+        <div class="task-info-card">
+
+            <div class="info-icon blue">
+                ✓
+            </div>
+
+            <div>
+
+                <strong>
+                    Track Progress
+                </strong>
+
+                <span>
+                    Monitor the status of reported tasks and issues.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 3 -->
+
+        <div class="task-info-card">
+
+            <div class="info-icon orange">
+                #
+            </div>
+
+            <div>
+
+                <strong>
+                    Communicate
+                </strong>
+
+                <span>
+                    Add comments and files to explain an issue.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- TASK WORKSPACE -->
+    <!-- ========================================= -->
+
+    <div class="tasks-card">
+
+
+        <!-- CARD HEADER -->
+
+        <div class="tasks-card-header">
+
+            <div>
+
+                <h2>
+                    Task & Issue Workspace
+                </h2>
+
+                <p>
+                    View and track tasks and issues related to your projects.
+                </p>
+
+            </div>
+
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                System Active
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ========================================= -->
+        <!-- TABLE -->
+        <!-- ========================================= -->
+
+        <div class="table-wrapper">
+
+            <table class="tasks-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Type
+                        </th>
+
+                        <th>
+                            Title
+                        </th>
+
+                        <th>
+                            Project
+                        </th>
+
+                        <th>
+                            Assigned To
+                        </th>
+
+                        <th>
+                            Priority
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Due Date
+                        </th>
+
+                        <th>
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for task in tasks %}
+
+                    <tr>
+
+
+                        <!-- TYPE -->
+
+                        <td>
+
+                            {% if task.issue_type %}
+
+                                <span class="type-badge issue">
+                                    Issue
+                                </span>
+
+                            {% else %}
+
+                                <span class="type-badge task">
+                                    Task
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+
+                        <!-- TITLE -->
+
+                        <td>
+
+                            <div class="task-title">
+
+                                <strong>
+                                    {{ task.title }}
+                                </strong>
+
+                                <span>
+                                    #{{ task.pk }}
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+
+                        <!-- PROJECT -->
+
+                        <td>
+
+                            {% if task.project %}
+
+                                <span class="project-name">
+                                    {{ task.project.project_name }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="not-assigned">
+                                    No Project
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+
+                        <!-- ASSIGNED TO -->
+
+                        <td>
+
+                            {% if task.assigned_to %}
+
+                                <div class="assigned-user">
+
+                                    <div class="user-avatar">
+
+                                        {{ task.assigned_to.email|first|upper }}
+
+                                    </div>
+
+                                    <span>
+                                        {{ task.assigned_to.email }}
+                                    </span>
+
+                                </div>
+
+                            {% else %}
+
+                                <span class="not-assigned">
+                                    Not Assigned
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+
+                        <!-- PRIORITY -->
+
+                        <td>
+
+                            <span class="
+                                priority-badge
+
+                                {% if task.priority == 'High' %}
+                                    priority-high
+
+                                {% elif task.priority == 'Low' %}
+                                    priority-low
+
+                                {% else %}
+                                    priority-medium
+                                {% endif %}
+                            ">
+
+                                {{ task.priority }}
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            <span class="task-status">
+
+                                <span class="task-status-dot"></span>
+
+                                {{ task.status }}
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- DUE DATE -->
+
+                        <td>
+
+                            {% if task.due_date %}
+
+                                <div class="due-date">
+
+                                    <span>
+                                        📅
+                                    </span>
+
+                                    {{ task.due_date }}
+
+                                </div>
+
+                            {% else %}
+
+                                <span class="not-assigned">
+                                    No deadline
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="task-actions">
+
+                                <a
+                                    href="{% url 'task_detail' task.pk %}"
+                                    class="view-task-btn"
+                                >
+                                    View
+                                </a>
+
+
+                                <!-- CLIENT CAN EDIT THEIR REPORTED TASK -->
+                                {% if request.user.role == 'Client' and task.reported_by == request.user %}
+
+                                    <a
+                                        href="{% url 'task_edit' task.pk %}"
+                                        class="edit-task-btn"
+                                    >
+                                        Edit
+                                    </a>
+
+                                {% endif %}
+
+
+                                <!-- ADMIN CAN EDIT -->
+                                {% if request.user.role == 'Admin' or request.user.is_superuser %}
+
+                                    <a
+                                        href="{% url 'task_edit' task.pk %}"
+                                        class="edit-task-btn"
+                                    >
+                                        Edit
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% empty %}
+
+
+                    <!-- ========================================= -->
+                    <!-- EMPTY STATE -->
+                    <!-- ========================================= -->
+
+                    <tr>
+
+                        <td colspan="8">
+
+                            <div class="empty-tasks">
+
+                                <div class="empty-task-icon">
+                                    ✓
+                                </div>
+
+                                <h3>
+                                    No tasks or issues logged yet
+                                </h3>
+
+                                <p>
+                                    There are currently no tasks or issues
+                                    associated with your projects.
+                                </p>
+
+
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

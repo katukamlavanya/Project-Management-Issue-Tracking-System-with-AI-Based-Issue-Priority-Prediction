@@ -1,0 +1,232 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Bug & Issue Queue | Project Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'bug_issue_queue.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="bug-page">
+
+    <!-- ==============================
+         PAGE HEADER
+    =============================== -->
+    <div class="bug-header">
+
+        <div class="header-left">
+
+            <a href="{% url 'developer_dashboard' %}" class="back-link">
+                ← Developer Dashboard
+            </a>
+
+            <span class="page-label">
+                DEVELOPER WORKSPACE
+            </span>
+
+            <h1>Bug & Issue Queue</h1>
+
+            <p>
+                Review reported issues, investigate problems,
+                and work on fixing active bugs assigned to you.
+            </p>
+
+        </div>
+
+        <div class="queue-summary">
+            <div class="summary-number">
+                {{ bugs|length }}
+            </div>
+
+            <div class="summary-label">
+                Active Issues
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         FILTER / INFO BAR
+    =============================== -->
+    <div class="queue-toolbar">
+
+        <div>
+            <strong>Reported Issues</strong>
+            <span>
+                Issues assigned to you
+            </span>
+        </div>
+
+        <div class="queue-status">
+            ● Active Queue
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         BUG LIST
+    =============================== -->
+    <section class="bug-list">
+
+        {% for bug in bugs %}
+
+        <article class="bug-card">
+
+            <!-- BUG ICON -->
+            <div class="bug-icon">
+                !
+            </div>
+
+
+            <!-- BUG CONTENT -->
+            <div class="bug-content">
+
+                <div class="bug-top">
+
+                    <div>
+
+                        <span class="bug-type">
+                            {{ bug.task_type }}
+                        </span>
+
+                        <h2>
+                            {{ bug.title }}
+                        </h2>
+
+                    </div>
+
+                    <span class="status-badge
+                        status-{{ bug.status|lower|cut:' ' }}">
+                        {{ bug.status }}
+                    </span>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <p class="bug-description">
+
+                    {% if bug.description %}
+                        {{ bug.description|truncatechars:180 }}
+                    {% else %}
+                        No description provided.
+                    {% endif %}
+
+                </p>
+
+
+                <!-- DETAILS -->
+                <div class="bug-details">
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Project
+                        </span>
+
+                        <strong>
+                            {{ bug.project.project_name }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Priority
+                        </span>
+
+                        <strong class="priority
+                            priority-{{ bug.priority|lower }}">
+                            {{ bug.priority }}
+                        </strong>
+
+                    </div>
+
+
+                    {% if bug.severity %}
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Severity
+                        </span>
+
+                        <strong class="severity">
+                            {{ bug.severity }}
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Due Date
+                        </span>
+
+                        <strong>
+                            {{ bug.due_date|date:"M d, Y" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTION -->
+                <div class="bug-actions">
+
+                    <a href="{% url 'task_detail' pk=bug.task_id %}"
+                       class="open-btn">
+
+                        Open Issue →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <!-- ==============================
+             EMPTY STATE
+        =============================== -->
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                ✓
+            </div>
+
+            <h2>
+                No Active Bugs or Issues
+            </h2>
+
+            <p>
+                There are currently no bugs or issues
+                assigned to you.
+            </p>
+
+            <a href="{% url 'tasks' %}" class="tasks-btn">
+                View My Assigned Tasks
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

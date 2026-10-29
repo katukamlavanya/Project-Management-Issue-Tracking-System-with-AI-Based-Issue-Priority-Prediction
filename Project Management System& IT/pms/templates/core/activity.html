@@ -1,0 +1,422 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Activity Logs | Project Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'activity.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="activity-page">
+
+    <!-- ==========================================
+         PAGE HEADER
+         ========================================== -->
+
+    <div class="activity-header">
+
+        <div>
+            <span class="page-eyebrow">SYSTEM MONITORING</span>
+
+            <h1>Activity & Audit Logs</h1>
+
+            <p>
+                Track important actions performed across projects,
+                tasks, users and system operations.
+            </p>
+        </div>
+
+        <div class="activity-status">
+            <span class="status-dot"></span>
+            Live Audit Tracking
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         SUMMARY CARDS
+         ========================================== -->
+
+    <div class="activity-summary">
+
+        <div class="summary-card">
+            <div class="summary-icon">↯</div>
+
+            <div>
+                <span class="summary-label">
+                    Total Activities
+                </span>
+
+                <strong>
+                    {{ total_activities }}
+                </strong>
+            </div>
+        </div>
+
+
+        <div class="summary-card">
+            <div class="summary-icon">◉</div>
+
+            <div>
+                <span class="summary-label">
+                    Today's Activities
+                </span>
+
+                <strong>
+                    {{ today_activities }}
+                </strong>
+            </div>
+        </div>
+
+
+        <div class="summary-card">
+            <div class="summary-icon">✓</div>
+
+            <div>
+                <span class="summary-label">
+                    Completed Actions
+                </span>
+
+                <strong>
+                    {{ completed_activities }}
+                </strong>
+            </div>
+        </div>
+
+
+        <div class="summary-card">
+            <div class="summary-icon">♙</div>
+
+            <div>
+                <span class="summary-label">
+                    Active Users
+                </span>
+
+                <strong>
+                    {{ active_users }}
+                </strong>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         FILTER BAR
+         ========================================== -->
+
+    <div class="activity-toolbar">
+
+        <div class="toolbar-title">
+            <h2>System Activity</h2>
+
+            <span>
+                {{ total_activities }} records
+            </span>
+        </div>
+
+        <form method="GET" class="activity-filter">
+
+            <input
+                type="text"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search activity..."
+            >
+
+            <select name="user">
+
+                <option value="">
+                    All Users
+                </option>
+
+                {% for user in activity_users %}
+
+                <option
+                    value="{{ user.id }}"
+                    {% if selected_user == user.id|stringformat:"s" %}
+                        selected
+                    {% endif %}
+                >
+                    {{ user.email }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <select name="type">
+
+                <option value="">
+                    All Activities
+                </option>
+
+                <option
+                    value="project"
+                    {% if selected_type == "project" %}
+                        selected
+                    {% endif %}
+                >
+                    Projects
+                </option>
+
+                <option
+                    value="task"
+                    {% if selected_type == "task" %}
+                        selected
+                    {% endif %}
+                >
+                    Tasks
+                </option>
+
+                <option
+                    value="user"
+                    {% if selected_type == "user" %}
+                        selected
+                    {% endif %}
+                >
+                    Users
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Filter
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ==========================================
+         ACTIVITY TABLE
+         ========================================== -->
+
+    <div class="activity-card">
+
+        <div class="table-wrapper">
+
+            <table class="activity-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Activity</th>
+
+                        <th>User</th>
+
+                        <th>Action</th>
+
+                        <th>Project</th>
+
+                        <th>Task</th>
+
+                        <th>Date & Time</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for log in logs %}
+
+                    <tr>
+
+                        <!-- Activity -->
+
+                        <td>
+
+                            <div class="activity-id">
+
+                                <span class="activity-dot"></span>
+
+                                <span>
+                                    #{{ log.log_id }}
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- User -->
+
+                        <td>
+
+                            <div class="user-cell">
+
+                                <div class="user-avatar">
+
+                                    {{ log.user.email|first|upper }}
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        {{ log.user.email }}
+                                    </strong>
+
+                                    <small>
+                                        {{ log.user.role }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- Action -->
+
+                        <td>
+
+                            <span class="action-badge">
+
+                                {{ log.action }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- Project -->
+
+                        <td>
+
+                            {% if log.project %}
+
+                                <span class="project-name">
+                                    {{ log.project.project_name }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="empty-value">
+                                    —
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- Task -->
+
+                        <td>
+
+                            {% if log.task %}
+
+                                <span class="task-name">
+                                    {{ log.task.title }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="empty-value">
+                                    —
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- Timestamp -->
+
+                        <td>
+
+                            <div class="timestamp">
+
+                                <strong>
+                                    {{ log.generated_at|date:"d M Y" }}
+                                </strong>
+
+                                <small>
+                                    {{ log.generated_at|date:"h:i A" }}
+                                </small>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="6">
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+                                    ◌
+                                </div>
+
+                                <h3>
+                                    No Activity Yet
+                                </h3>
+
+                                <p>
+                                    System activities will appear here
+                                    when users create projects, update
+                                    tasks, upload files or perform other
+                                    tracked actions.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         INFORMATION PANEL
+         ========================================== -->
+
+    <div class="audit-info">
+
+        <div class="info-icon">
+            i
+        </div>
+
+        <div>
+
+            <h3>
+                About Audit Logs
+            </h3>
+
+            <p>
+                Audit logs provide a chronological record of important
+                system actions. Administrators can use this information
+                to monitor project activity, investigate changes and
+                maintain accountability across the platform.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

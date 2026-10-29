@@ -1,0 +1,290 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}
+    Unresolved Issues | Project Hub
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'unresolved_issues.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="issues-page">
+
+    <!-- PAGE HEADER -->
+    <div class="issues-header">
+
+        <div>
+            <span class="page-label">
+                ISSUE MANAGEMENT
+            </span>
+
+            <h1>
+                Unresolved Issues
+            </h1>
+
+            <p>
+                Review, monitor, and track all tasks that require
+                attention or further action.
+            </p>
+        </div>
+
+        <a href="{% url 'reports' %}" class="back-btn">
+            ← Back to Reports
+        </a>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+    <div class="issue-summary">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                !
+            </div>
+
+            <div>
+                <span class="summary-number">
+                    {{ issues|length }}
+                </span>
+
+                <span class="summary-label">
+                    Unresolved Issues
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ISSUES CARD -->
+    <div class="issues-card">
+
+        <div class="issues-card-header">
+
+            <div>
+                <h2>
+                    Issue Log
+                </h2>
+
+                <p>
+                    Current open, pending, and in-progress issues.
+                </p>
+            </div>
+
+            <span class="issue-count">
+                {{ issues|length }} Issues
+            </span>
+
+        </div>
+
+
+        <!-- TABLE -->
+        <div class="issues-table-wrapper">
+
+            <table class="issues-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Issue / Task</th>
+                        <th>Project</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Reported By</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for issue in issues %}
+
+                    <tr>
+
+                        <!-- NUMBER -->
+                        <td class="issue-number">
+                            {{ forloop.counter }}
+                        </td>
+
+
+                        <!-- TASK -->
+                        <td>
+
+                            <div class="task-info">
+
+                                <strong>
+                                    {{ issue.title }}
+                                </strong>
+
+                                {% if issue.description %}
+                                    <span>
+                                        {{ issue.description|truncatechars:70 }}
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- PROJECT -->
+                        <td>
+
+                            {% if issue.project %}
+                                <span class="project-name">
+                                    {{ issue.project.project_name }}
+                                </span>
+                            {% else %}
+                                <span class="empty-value">
+                                    No Project
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- STATUS -->
+                        <td>
+
+                            {% if issue.status == 'Open' %}
+
+                                <span class="issue-status status-open">
+                                    <span class="status-dot"></span>
+                                    Open
+                                </span>
+
+                            {% elif issue.status == 'In Progress' %}
+
+                                <span class="issue-status status-progress">
+                                    <span class="status-dot"></span>
+                                    In Progress
+                                </span>
+
+                            {% elif issue.status == 'Pending' %}
+
+                                <span class="issue-status status-pending">
+                                    <span class="status-dot"></span>
+                                    Pending
+                                </span>
+
+                            {% else %}
+
+                                <span class="issue-status">
+                                    {{ issue.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- PRIORITY -->
+                        <td>
+
+                            {% if issue.priority == 'High' %}
+
+                                <span class="priority high">
+                                    High
+                                </span>
+
+                            {% elif issue.priority == 'Medium' %}
+
+                                <span class="priority medium">
+                                    Medium
+                                </span>
+
+                            {% elif issue.priority == 'Low' %}
+
+                                <span class="priority low">
+                                    Low
+                                </span>
+
+                            {% else %}
+
+                                <span class="priority">
+                                    {{ issue.priority|default:"Not Set" }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- REPORTED BY -->
+                        <td>
+
+                            {% if issue.reported_by %}
+
+                                <div class="reported-user">
+
+                                    <div class="user-avatar">
+                                        {{ issue.reported_by.email|first|upper }}
+                                    </div>
+
+                                    <span>
+                                        {{ issue.reported_by.email }}
+                                    </span>
+
+                                </div>
+
+                            {% else %}
+
+                                <span class="empty-value">
+                                    Unknown
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="6" class="no-issues">
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+                                    ✓
+                                </div>
+
+                                <h3>
+                                    No Unresolved Issues
+                                </h3>
+
+                                <p>
+                                    Great! There are currently no
+                                    open, pending, or in-progress issues.
+                                </p>
+
+                                <a href="{% url 'reports' %}" class="back-report-btn">
+                                    Back to Reports
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

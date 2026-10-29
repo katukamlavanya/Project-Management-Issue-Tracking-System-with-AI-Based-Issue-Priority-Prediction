@@ -1,0 +1,270 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Create Project | Project Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'project_form.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="project-form-page">
+
+    <!-- HEADER -->
+
+    <div class="form-page-header">
+
+        <div>
+
+            <span class="page-label">
+                PROJECT MANAGEMENT
+            </span>
+
+            <h1>
+                Create New Project
+            </h1>
+
+            <p>
+                Create a project, define its timeline, set priorities,
+                and assign the project team.
+            </p>
+
+        </div>
+
+        <a href="{% url 'projects' %}" class="back-btn">
+            ← Back to Projects
+        </a>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+
+    <div class="project-form-card">
+
+        <div class="form-card-header">
+
+            <div class="form-icon">
+                P
+            </div>
+
+            <div>
+
+                <h2>
+                    Project Details
+                </h2>
+
+                <p>
+                    Enter the information required to create the project.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            {% if form.non_field_errors %}
+
+                <div class="form-error">
+
+                    {% for error in form.non_field_errors %}
+                        {{ error }}
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- PROJECT NAME -->
+
+            <div class="form-group">
+
+                <label for="{{ form.project_name.id_for_label }}">
+                    Project Name
+                </label>
+
+                {{ form.project_name }}
+
+                {% if form.project_name.errors %}
+
+                    <div class="field-error">
+                        {{ form.project_name.errors }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="{{ form.description.id_for_label }}">
+                    Description
+                </label>
+
+                {{ form.description }}
+
+                {% if form.description.errors %}
+
+                    <div class="field-error">
+                        {{ form.description.errors }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- DATES -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="{{ form.start_date.id_for_label }}">
+                        Start Date
+                    </label>
+
+                    {{ form.start_date }}
+
+                    {% if form.start_date.errors %}
+                        <div class="field-error">
+                            {{ form.start_date.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="{{ form.end_date.id_for_label }}">
+                        End Date
+                    </label>
+
+                    {{ form.end_date }}
+
+                    {% if form.end_date.errors %}
+                        <div class="field-error">
+                            {{ form.end_date.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="{{ form.deadline.id_for_label }}">
+                        Deadline
+                    </label>
+
+                    {{ form.deadline }}
+
+                    {% if form.deadline.errors %}
+                        <div class="field-error">
+                            {{ form.deadline.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- STATUS + PRIORITY -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="{{ form.status.id_for_label }}">
+                        Project Status
+                    </label>
+
+                    {{ form.status }}
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="{{ form.priority.id_for_label }}">
+                        Project Priority
+                    </label>
+
+                    {{ form.priority }}
+
+                </div>
+
+            </div>
+
+
+            <!-- TEAM -->
+
+            <div class="form-group team-section">
+
+                <label>
+                    Project Team
+                </label>
+
+                <p class="field-help">
+                    Select the Developers and Testers who will work on
+                    this project.
+                </p>
+
+                <div class="team-list">
+
+                    {{ form.team_members }}
+
+                </div>
+
+                {% if form.team_members.errors %}
+
+                    <div class="field-error">
+                        {{ form.team_members.errors }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+                <a
+                    href="{% url 'projects' %}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="save-project-btn"
+                >
+                    + Create Project
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

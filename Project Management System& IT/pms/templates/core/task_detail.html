@@ -1,0 +1,1031 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Task Details - {{ task.title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'task_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="task-detail-page">
+
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
+
+    <div class="task-header">
+
+        <div class="header-left">
+
+            <div class="task-type-icon">
+
+                {% if task.task_type == 'Issue' %}
+                    !
+                {% else %}
+                    ✓
+                {% endif %}
+
+            </div>
+
+            <div>
+
+                <div class="breadcrumb">
+                    Tasks / {{ task.project.project_name }}
+                </div>
+
+                <h1>
+                    {{ task.title }}
+                </h1>
+
+                <p>
+                    Task #{{ task.task_id }}
+
+                    {% if task.task_type %}
+                        <span class="type-label">
+                            {{ task.task_type }}
+                        </span>
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            {% if user.role == 'Project Manager' or user.role == 'Admin' %}
+
+                <a
+                    href="{% url 'task_edit' task.task_id %}"
+                    class="edit-btn"
+                >
+                    ✎ Edit Task
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN LAYOUT
+    ====================================================== -->
+
+    <div class="task-layout">
+
+
+        <!-- =================================================
+             LEFT CONTENT
+        ================================================== -->
+
+        <div class="task-main">
+
+
+            <!-- =================================================
+                 TASK DESCRIPTION
+            ================================================== -->
+
+            <div class="detail-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span class="heading-label">
+                            TASK INFORMATION
+                        </span>
+
+                        <h2>
+                            Description
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="description-box">
+
+                    {% if task.description %}
+
+                        {{ task.description|linebreaks }}
+
+                    {% else %}
+
+                        <span class="empty-text">
+                            No description provided.
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 COMMENTS & ACTIVITY
+            ================================================== -->
+
+            <div class="detail-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span class="heading-label">
+                            COLLABORATION
+                        </span>
+
+                        <h2>
+                            Comments &amp; Activity
+                        </h2>
+
+                    </div>
+
+                    <span class="comment-count">
+                        {{ comments|length }}
+                    </span>
+
+                </div>
+
+
+                <div class="comments-list">
+
+                    {% for comment in comments %}
+
+                        <div class="comment-item">
+
+                            <!-- AVATAR -->
+
+                            <div class="comment-avatar">
+
+                                {% if comment.user.full_name %}
+
+                                    {{ comment.user.full_name|first|upper }}
+
+                                {% else %}
+
+                                    {{ comment.user.email|first|upper }}
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- COMMENT CONTENT -->
+
+                            <div class="comment-content">
+
+                                <div class="comment-top">
+
+                                    <strong>
+
+                                        {% if comment.user.full_name %}
+
+                                            {{ comment.user.full_name }}
+
+                                        {% else %}
+
+                                            {{ comment.user.email }}
+
+                                        {% endif %}
+
+                                    </strong>
+
+
+                                    <span>
+                                        {{ comment.created_at|date:"M d, Y · h:i A" }}
+                                    </span>
+
+                                </div>
+
+
+                                <!-- COMMENT TEXT -->
+
+                                {% if comment.comment_text %}
+
+                                    <p>
+                                        {{ comment.comment_text }}
+                                    </p>
+
+                                {% endif %}
+
+
+                                <!-- ATTACHMENT -->
+
+                                {% if comment.file_path %}
+
+                                    <div class="attachment-box">
+
+                                        <span class="attachment-icon">
+                                            📎
+                                        </span>
+
+
+                                        <div class="attachment-details">
+
+                                            <strong>
+                                                {{ comment.file_name|default:"Attachment" }}
+                                            </strong>
+
+                                            {% if comment.file_type %}
+
+                                                <small>
+                                                    {{ comment.file_type }}
+                                                </small>
+
+                                            {% endif %}
+
+                                        </div>
+
+
+                                        <a
+                                            href="{{ comment.file_path.url }}"
+                                            class="attachment-link"
+                                            target="_blank"
+                                            rel="noopener"
+                                        >
+                                            View / Download
+                                        </a>
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="empty-comments">
+
+                            <div class="empty-icon">
+                                💬
+                            </div>
+
+                            <h3>
+                                No comments or attachments yet
+                            </h3>
+
+                            <p>
+                                Start the discussion by adding a comment
+                                or uploading a file.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ADD COMMENT / ATTACHMENT
+            ================================================== -->
+
+<!-- =====================================================
+     UPDATE / COMPLETION SECTION
+====================================================== -->
+
+{% if task.status == 'Completed' %}
+
+    <!-- ================================================
+         COMPLETED TASK
+    ================================================= -->
+
+    <div class="detail-card completed-task-card">
+
+        <div class="completion-header">
+
+            <div class="completion-icon">
+                ✓
+            </div>
+
+            <div>
+                <span class="heading-label">
+                    TASK COMPLETED
+                </span>
+
+                <h2>
+                    QA Approved Successfully
+                </h2>
+
+                <p>
+                    This task has been implemented by the Developer
+                    and successfully verified by the Tester.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="completion-checklist">
+
+            <div class="completion-item">
+                <span>✓</span>
+                <div>
+                    <strong>
+                        Development Completed
+                    </strong>
+
+                    <small>
+                        Developer completed the implementation
+                        and submitted the required evidence.
+                    </small>
+                </div>
+            </div>
+
+
+            <div class="completion-item">
+                <span>✓</span>
+                <div>
+                    <strong>
+                        QA Testing Completed
+                    </strong>
+
+                    <small>
+                        Tester reviewed the implementation and
+                        confirmed that the requirements were satisfied.
+                    </small>
+                </div>
+            </div>
+
+
+            <div class="completion-item">
+                <span>✓</span>
+                <div>
+                    <strong>
+                        Final Status
+                    </strong>
+
+                    <small>
+                        Task status is now
+                        <strong>Completed</strong>.
+                    </small>
+                </div>
+            </div>
+
+        </div>
+
+
+        {% if task.completed_at %}
+
+            <div class="completed-date">
+
+                Completed on:
+
+                <strong>
+                    {{ task.completed_at|date:"M d, Y · h:i A" }}
+                </strong>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+{% else %}
+
+    <!-- ================================================
+         ACTIVE TASK UPDATE FORM
+    ================================================= -->
+
+    <div class="detail-card">
+
+        <div class="card-heading">
+
+            <div>
+
+                <span class="heading-label">
+                    UPDATE
+                </span>
+
+                <h2>
+                    Add Comment or Attachment
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="comment-form"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- COMMENT -->
+
+            <div class="form-group">
+
+                <label for="comment_text">
+                    Comment
+                </label>
+
+                <textarea
+                    name="comment_text"
+                    id="comment_text"
+                    rows="5"
+                    placeholder="Write an update, comment, or note..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- FILE -->
+
+            <div class="upload-area">
+
+                <div class="upload-icon">
+                    📎
+                </div>
+
+                <div class="upload-content">
+
+                    <label for="file_path">
+                        Upload Attachment
+                    </label>
+
+                    <p>
+                        Add screenshots, documents,
+                        logs, or other files.
+                    </p>
+
+                    <input
+                        type="file"
+                        name="file_path"
+                        id="file_path"
+                    >
+
+                    <span id="file-name">
+                        No file selected
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <div class="comment-actions">
+
+                <button
+                    type="submit"
+                    class="post-btn"
+                >
+                    <span>✓</span>
+                    Post Update
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+{% endif %}
+
+        </div>
+
+
+        <!-- =================================================
+             RIGHT SIDEBAR
+        ================================================== -->
+
+        <aside class="task-sidebar">
+
+
+            <!-- =================================================
+                 STATUS CARD
+            ================================================== -->
+
+            <div class="side-card status-card">
+
+                <span class="side-label">
+                    CURRENT STATUS
+                </span>
+
+
+                <div class="status-display">
+
+                    <span class="status-dot"></span>
+
+                    <strong>
+                        {{ task.status }}
+                    </strong>
+
+                </div>
+
+
+                <!-- =================================================
+                     DEVELOPER STATUS CONTROLS
+                ================================================== -->
+
+                {% if user.role == 'Developer' and task.assigned_to == user and task.status != 'Completed' %}
+
+                    <form
+                        method="POST"
+                        action="{% url 'task_status_update' task.task_id %}"
+                        class="status-update-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <label for="task_status">
+                            Update Status
+                        </label>
+
+
+                        <select
+                            name="status"
+                            id="task_status"
+                            class="status-select"
+                            required
+                        >
+
+                            {% if task.status == 'To Do' %}
+
+                                <option value="To Do" selected>
+                                    To Do
+                                </option>
+
+                                <option value="In Progress">
+                                    In Progress
+                                </option>
+
+                                <option value="In Review">
+                                    In Review
+                                </option>
+
+                            {% elif task.status == 'In Progress' %}
+
+                                <option value="In Progress" selected>
+                                    In Progress
+                                </option>
+
+                                <option value="In Review">
+                                    In Review
+                                </option>
+
+                            {% elif task.status == 'In Review' %}
+
+                                <option value="In Review" selected>
+                                    In Review
+                                </option>
+
+                                <option value="In Progress">
+                                    In Progress
+                                </option>
+
+                            {% endif %}
+
+                        </select>
+
+
+                        <button
+                            type="submit"
+                            class="status-update-btn"
+                        >
+                            ✓ Update Status
+                        </button>
+
+                    </form>
+                {% endif %}
+
+                <!-- =====================================================
+     TESTER QA CONTROLS
+====================================================== -->
+
+{% if user.role == 'Tester' and task.status == 'In Review' %}
+
+    <div class="qa-review-box">
+
+        <span class="qa-label">
+            QA REVIEW
+        </span>
+
+        <p class="qa-help">
+            Testing is complete. Review the task and provide
+            your testing result.
+        </p>
+
+
+        <form
+            method="POST"
+            action="{% url 'tester_task_status_update' task.task_id %}"
+            class="qa-status-form"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- QA COMMENT -->
+
+            <div class="qa-comment-group">
+
+                <label for="qa_comment">
+                    QA Comment
+                </label>
+
+                <textarea
+                    name="comment_text"
+                    id="qa_comment"
+                    rows="5"
+                    placeholder="Describe the issue found, failed functionality, or testing feedback..."
+                ></textarea>
+
+                <small>
+                    A comment is required when returning the task
+                    for fixes.
+                </small>
+
+            </div>
+
+
+            <!-- APPROVE -->
+
+            <button
+                type="submit"
+                name="status"
+                value="Completed"
+                class="qa-btn qa-pass-btn"
+            >
+                ✓ Approve &amp; Complete
+            </button>
+
+
+            <!-- RETURN -->
+
+            <button
+                type="submit"
+                name="status"
+                value="In Progress"
+                class="qa-btn qa-fail-btn"
+            >
+                ↻ Return for Fixes
+            </button>
+
+        </form>
+
+    </div>
+
+{% endif %}
+            </div>
+
+
+            <!-- =================================================
+                 TASK DETAILS
+            ================================================== -->
+
+            <div class="side-card">
+
+                <div class="side-card-title">
+
+                    <h3>
+                        Task Details
+                    </h3>
+
+                </div>
+
+
+                <div class="info-list">
+
+
+                    <!-- PROJECT -->
+
+                    <div class="info-row">
+
+                        <span>
+                            Project
+                        </span>
+
+                        <strong>
+                            {{ task.project.project_name }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- TASK TYPE -->
+
+                    <div class="info-row">
+
+                        <span>
+                            Task Type
+                        </span>
+
+                        <strong>
+                            {{ task.task_type }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- PRIORITY -->
+
+                    <div class="info-row">
+
+                        <span>
+                            Priority
+                        </span>
+
+                        <span class="priority-badge priority-{{ task.priority|lower }}">
+                            {{ task.priority }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- SEVERITY -->
+
+                    {% if task.severity %}
+
+                        <div class="info-row">
+
+                            <span>
+                                Severity
+                            </span>
+
+                            <span class="severity-badge">
+                                {{ task.severity }}
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- ASSIGNED TO -->
+
+                    <div class="info-row">
+
+                        <span>
+                            Assigned To
+                        </span>
+
+                        <strong>
+
+                            {% if task.assigned_to %}
+
+                                {{ task.assigned_to.full_name|default:task.assigned_to.email }}
+
+                            {% else %}
+
+                                <span class="muted">
+                                    Unassigned
+                                </span>
+
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- REPORTED BY -->
+
+                    <div class="info-row">
+
+                        <span>
+                            Reported By
+                        </span>
+
+                        <strong>
+
+                            {% if task.reported_by %}
+
+                                {{ task.reported_by.full_name|default:task.reported_by.email }}
+
+                            {% else %}
+
+                                System
+
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- DUE DATE -->
+
+                    <div class="info-row">
+
+                        <span>
+                            Due Date
+                        </span>
+
+                        <strong class="due-date">
+                            {{ task.due_date|date:"M d, Y" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+          <!-- =========================================================
+     TIMELINE
+========================================================= -->
+
+<div class="side-card timeline-card">
+
+    <div class="side-card-title">
+        <span class="side-label">TASK PROGRESS</span>
+        <h3>Timeline</h3>
+    </div>
+
+    <div class="timeline">
+
+        <!-- TASK CREATED -->
+        <div class="timeline-item">
+
+            <div class="timeline-dot completed-dot">
+                ✓
+            </div>
+
+            <div class="timeline-content">
+
+                <strong>Task Created</strong>
+
+                <small>
+                    {{ task.created_at|date:"M d, Y · h:i A" }}
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVITY HISTORY -->
+        {% for activity in activities %}
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot">
+
+                {% if activity.report_type == "QA Review" %}
+                    ✓
+                {% elif activity.report_type == "Task Status" %}
+                    ↻
+                {% elif activity.report_type == "Task Update" %}
+                    +
+                {% else %}
+                    •
+                {% endif %}
+
+            </div>
+
+            <div class="timeline-content">
+
+                <strong>
+                    {{ activity.action }}
+                </strong>
+
+                {% if activity.old_status and activity.new_status %}
+
+                    <div class="timeline-status-change">
+
+                        <span>
+                            {{ activity.old_status }}
+                        </span>
+
+                        <span class="timeline-arrow">
+                            →
+                        </span>
+
+                        <span>
+                            {{ activity.new_status }}
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+                {% if activity.details %}
+
+                    <p>
+                        {{ activity.details }}
+                    </p>
+
+                {% endif %}
+
+                <small>
+
+                    {% if activity.user.full_name %}
+                        {{ activity.user.full_name }}
+                    {% else %}
+                        {{ activity.user.email }}
+                    {% endif %}
+
+                    ·
+
+                    {{ activity.generated_at|date:"M d, Y · h:i A" }}
+
+                </small>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="timeline-empty">
+
+            <span>○</span>
+
+            <p>
+                No activity recorded yet.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+
+        <!-- COMPLETED -->
+        {% if task.status == "Completed" %}
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot completed-dot">
+                ✓
+            </div>
+
+            <div class="timeline-content">
+
+                <strong>
+                    Task Completed
+                </strong>
+
+                <p>
+                    Task successfully passed development
+                    and QA review.
+                </p>
+
+                {% if task.completed_at %}
+
+                <small>
+                    {{ task.completed_at|date:"M d, Y · h:i A" }}
+                </small>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     FILE NAME SCRIPT
+====================================================== -->
+
+<script>
+
+    const fileInput = document.getElementById("file_path");
+    const fileName = document.getElementById("file-name");
+
+    if (fileInput && fileName) {
+
+        fileInput.addEventListener("change", function () {
+
+            if (this.files.length > 0) {
+
+                fileName.textContent =
+                    this.files[0].name;
+
+            } else {
+
+                fileName.textContent =
+                    "No file selected";
+
+            }
+
+        });
+
+    }
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,162 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}
+    Edit User
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'user_edit.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="user-edit-page">
+
+    <div class="edit-header">
+
+        <div>
+            <span class="page-label">
+                USER MANAGEMENT
+            </span>
+
+            <h1>Edit User</h1>
+
+            <p>
+                Update user information, role, and account status.
+            </p>
+        </div>
+
+        <a href="{% url 'users' %}" class="back-btn">
+            ← Back to Users
+        </a>
+
+    </div>
+
+
+    <div class="edit-card">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        name="full_name"
+                        value="{{ user_obj.full_name|default:'' }}"
+                        placeholder="Enter full name"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ user_obj.email }}"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Phone</label>
+
+                    <input
+                        type="text"
+                        name="phone"
+                        value="{{ user_obj.phone|default:'' }}"
+                        placeholder="Enter phone number"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Role</label>
+
+                    <select name="role" required>
+
+                        <option value="Admin"
+                            {% if user_obj.role == 'Admin' %}selected{% endif %}>
+                            Admin
+                        </option>
+
+                        <option value="Project Manager"
+                            {% if user_obj.role == 'Project Manager' %}selected{% endif %}>
+                            Project Manager
+                        </option>
+
+                        <option value="Developer"
+                            {% if user_obj.role == 'Developer' %}selected{% endif %}>
+                            Developer
+                        </option>
+
+                        <option value="Tester"
+                            {% if user_obj.role == 'Tester' %}selected{% endif %}>
+                            Tester
+                        </option>
+
+                        <option value="Client"
+                            {% if user_obj.role == 'Client' %}selected{% endif %}>
+                            Client
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Status</label>
+
+                    <select name="status" required>
+
+                        <option value="Active"
+                            {% if user_obj.status == 'Active' %}selected{% endif %}>
+                            Active
+                        </option>
+
+                        <option value="Inactive"
+                            {% if user_obj.status == 'Inactive' %}selected{% endif %}>
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-footer">
+
+                <a
+                    href="{% url 'users' %}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

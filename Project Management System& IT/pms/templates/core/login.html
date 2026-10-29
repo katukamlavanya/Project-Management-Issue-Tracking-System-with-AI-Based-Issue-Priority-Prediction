@@ -1,0 +1,472 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Project Management</title>
+
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER NAVIGATION
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <div class="brand">
+            <i class="fa-solid fa-clipboard-check brand-icon"></i>
+
+            <div class="brand-text">
+                <strong>PROJECT HUB</strong>
+                <span>MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+            <a href="{% url 'aboutus' %}">
+                About Us
+            </a>
+
+            <a href="{% url 'contactus' %}">
+                Contact Us
+            </a>
+
+            <a href="{% url 'signup' %}">
+                Sign Up
+            </a>
+
+            <a href="{% url 'login' %}" class="active">
+                Login
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN LOGIN AREA
+    ====================================================== -->
+
+    <main class="split-container">
+
+
+        <!-- =================================================
+             LEFT PANEL
+        ================================================== -->
+
+        <section class="left-panel">
+
+            <div class="left-overlay"></div>
+
+            <div class="left-content">
+
+                <!-- Existing logo -->
+                <div class="logo-container">
+
+                    <img
+                        src="{% static 'logo1.jpg' %}"
+                        alt="Company Logo"
+                        class="left-logo"
+                    >
+
+                </div>
+
+
+                <div class="hero-text">
+
+                    <span class="hero-label">
+                        PROJECT MANAGEMENT PLATFORM
+                    </span>
+
+                    <h1>
+                        PROJECT MANAGEMENT
+                        <br>
+                        <span>& ISSUE TRACKING</span>
+                    </h1>
+
+                    <p>
+                        Welcome back! Login to manage your projects,
+                        track tasks, monitor progress, and collaborate
+                        seamlessly with your team.
+                    </p>
+
+                </div>
+
+
+                <!-- Feature Cards -->
+
+                <div class="hero-features">
+
+                    <div class="hero-feature">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div>
+                            <strong>Team Collaboration</strong>
+                            <span>Work together seamlessly</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-feature">
+
+                        <div class="feature-icon green">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <div>
+                            <strong>Real-time Tracking</strong>
+                            <span>Track project progress easily</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-feature">
+
+                        <div class="feature-icon purple">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <div>
+                            <strong>Secure & Reliable</strong>
+                            <span>Your project data stays protected</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Bottom Badge -->
+
+                <div class="security-badge">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+                        <strong>Secure. Reliable. Efficient.</strong>
+                        <span>Built for modern project teams.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RIGHT PANEL
+        ================================================== -->
+
+        <section class="right-panel">
+
+            <div class="form-container">
+
+
+                <!-- Login Icon -->
+
+                <div class="login-logo">
+
+                    <i class="fa-solid fa-clipboard-check"></i>
+
+                    <span>
+                        <i class="fa-solid fa-gear"></i>
+                    </span>
+
+                </div>
+
+
+                <!-- Heading -->
+
+                <div class="login-heading">
+
+                    <h2>
+                        Welcome Back!
+                    </h2>
+
+                    <p class="subtitle">
+                        Login to your account to continue
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     DJANGO MESSAGES
+                ================================================== -->
+
+                {% if messages %}
+
+                    <div class="messages">
+
+                        {% for message in messages %}
+
+                            <div class="message {{ message.tags }}">
+
+                                {% if message.tags == "success" %}
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                {% elif message.tags == "error" %}
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                                {% else %}
+                                    <i class="fa-solid fa-circle-info"></i>
+                                {% endif %}
+
+                                <span>
+                                    {{ message }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+
+                <!-- =================================================
+                     LOGIN FORM
+                ================================================== -->
+
+                <form
+                    method="POST"
+                    action="{% url 'login' %}"
+                    class="login-form"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- Email -->
+
+                    <div class="input-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope input-icon"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter email address"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Password -->
+
+                    <div class="input-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock input-icon"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword()"
+                                aria-label="Show password"
+                            >
+
+                                <i
+                                    class="fa-regular fa-eye"
+                                    id="eyeIcon"
+                                ></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Remember Me + Forgot Password -->
+
+                    <div class="options">
+
+                        <label class="remember-option">
+
+                            <input
+                                type="checkbox"
+                                id="remember"
+                                name="remember"
+                            >
+
+                            <span>
+                                Remember me
+                            </span>
+
+                        </label>
+
+
+                        <a
+                            href="{% url 'forgot_password' %}"
+                            class="forgot-password"
+                        >
+                            Forgot your password?
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- Login Button -->
+
+                    <button
+                        type="submit"
+                        class="btn-login"
+                    >
+
+                        <span>
+                            Login
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+
+                <!-- Divider -->
+
+                <div class="divider">
+
+                    <span></span>
+
+                    <p>or</p>
+
+                    <span></span>
+
+                </div>
+
+
+
+                <!-- Signup -->
+
+                <div class="signup-redirect">
+
+                    <span>
+                        New User?
+                    </span>
+
+                    <a href="{% url 'signup' %}">
+                        Signup
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         PASSWORD VISIBILITY
+    ====================================================== -->
+
+    <script>
+
+        function togglePassword() {
+
+            const passwordInput =
+                document.getElementById("password");
+
+            const eyeIcon =
+                document.getElementById("eyeIcon");
+
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                eyeIcon.classList.remove("fa-eye");
+
+                eyeIcon.classList.add("fa-eye-slash");
+
+            } else {
+
+                passwordInput.type = "password";
+
+                eyeIcon.classList.remove("fa-eye-slash");
+
+                eyeIcon.classList.add("fa-eye");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

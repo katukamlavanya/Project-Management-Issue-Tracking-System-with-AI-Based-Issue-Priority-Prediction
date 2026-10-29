@@ -1,0 +1,751 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Tester Dashboard | Project Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'tester_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="tester-dashboard">
+
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
+
+    <div class="page-header">
+
+        <div>
+
+            <span class="page-label">
+                QUALITY ASSURANCE
+            </span>
+
+            <h1>
+                Tester Dashboard
+
+    </span>
+            </h1>
+
+            <p>
+                Monitor assigned tasks, review developer submissions,
+                perform testing, and report issues.
+            </p>
+
+        </div>
+
+        <a href="{% url 'report_bug' %}" class="primary-btn">
+    + Report Bug
+</a>
+
+    </div>
+
+
+    <!-- =====================================================
+         SUMMARY CARDS
+    ====================================================== -->
+
+    <div class="summary-grid">
+
+        <!-- ASSIGNED TASKS -->
+
+        <div class="summary-card">
+
+            <div class="card-icon blue">
+                ✓
+            </div>
+
+            <div>
+
+                <span>
+                    Assigned Tasks
+                </span>
+
+                <strong>
+                    {{ assigned_tasks_count|default:"0" }}
+                </strong>
+
+                <small>
+                    Tasks assigned to you
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- OPEN ISSUES -->
+
+        <div class="summary-card">
+
+            <div class="card-icon red">
+                !
+            </div>
+
+            <div>
+
+                <span>
+                    Open Issues
+                </span>
+
+                <strong>
+                    {{ open_bugs|default:"0" }}
+                </strong>
+
+                <small>
+                    Issues requiring attention
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- PENDING TESTS -->
+
+        <div class="summary-card">
+
+            <div class="card-icon purple">
+                ◎
+            </div>
+
+            <div>
+
+                <span>
+                    Pending Tests
+                </span>
+
+                <strong>
+                    {{ pending_tests|default:"0" }}
+                </strong>
+
+                <small>
+                    Developer submissions waiting for QA
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- FAILED TESTS -->
+
+        <div class="summary-card">
+
+            <div class="card-icon orange">
+                ×
+            </div>
+
+            <div>
+
+                <span>
+                    Failed Tests
+                </span>
+
+                <strong>
+                    {{ failed_tests|default:"0" }}
+                </strong>
+
+                <small>
+                    Tests requiring investigation
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN GRID
+    ====================================================== -->
+
+    <div class="dashboard-grid">
+
+
+        <!-- =================================================
+             TESTING WORK
+        ================================================== -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="section-label">
+                        WORKSPACE
+                    </span>
+
+                    <h2>
+                        My Testing Work
+                    </h2>
+
+                </div>
+
+                <a href="{% url 'tasks' %}">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Task
+                            </th>
+
+                            <th>
+                                Project
+                            </th>
+
+                            <th>
+                                Developer
+                            </th>
+
+                            <th>
+                                Priority
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for task in review_tasks %}
+
+                        <tr>
+
+                            <!-- TASK -->
+
+                            <td>
+
+                                <div class="task-name">
+
+                                    <strong>
+                                        {{ task.title }}
+                                    </strong>
+
+                                    <small>
+                                        #TASK-{{ task.task_id }}
+                                    </small>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- PROJECT -->
+
+                            <td>
+
+                                {% if task.project %}
+
+                                    {{ task.project.project_name }}
+
+                                {% else %}
+
+                                    <span>
+                                        No Project
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- DEVELOPER -->
+
+                            <td>
+
+                                {% if task.assigned_to %}
+
+                                    {{ task.assigned_to.full_name|default:task.assigned_to.email }}
+
+                                {% else %}
+
+                                    <span>
+                                        Unassigned
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- PRIORITY -->
+
+                            <td>
+
+                                <span class="priority {{ task.priority|lower }}">
+
+                                    {{ task.priority }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                <span class="status {{ task.status|lower|cut:' ' }}">
+
+                                    {{ task.status }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+                                <a
+                                    href="{% url 'task_detail' pk=task.task_id %}"
+                                    class="view-task-btn"
+                                >
+                                    Review
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="empty-state"
+                            >
+                                No tasks are currently waiting for testing.
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TEST PROGRESS
+        ================================================== -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="section-label">
+                        QA METRICS
+                    </span>
+
+                    <h2>
+                        Test Progress
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-container">
+
+                <div class="progress-info">
+
+                    <span>
+                        Overall Test Completion
+                    </span>
+
+                    <strong>
+                        {{ test_completion|default:"0" }}%
+                    </strong>
+
+                </div>
+
+
+                <div class="progress-bar">
+
+                    <div
+                        style="width: {{ test_completion|default:'0' }}%;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSED -->
+
+            <div class="test-stat">
+
+                <span>
+
+                    <i class="dot passed"></i>
+
+                    Passed
+
+                </span>
+
+                <strong>
+                    {{ passed_tests|default:"0" }}
+                </strong>
+
+            </div>
+
+
+            <!-- FAILED -->
+
+            <div class="test-stat">
+
+                <span>
+
+                    <i class="dot failed"></i>
+
+                    Failed
+
+                </span>
+
+                <strong>
+                    {{ failed_tests|default:"0" }}
+                </strong>
+
+            </div>
+
+
+            <!-- BLOCKED -->
+
+            <div class="test-stat">
+
+                <span>
+
+                    <i class="dot blocked"></i>
+
+                    Blocked
+
+                </span>
+
+                <strong>
+                    {{ blocked_tests|default:"0" }}
+                </strong>
+
+            </div>
+
+
+            <!-- PENDING -->
+
+            <div class="test-stat">
+
+                <span>
+
+                    <i class="dot pending"></i>
+
+                    Pending
+
+                </span>
+
+                <strong>
+                    {{ pending_tests|default:"0" }}
+                </strong>
+
+            </div>
+
+        </section>
+
+    </div>
+<!-- =====================================================
+     DEVELOPER SUBMISSIONS + RECENT ISSUES
+====================================================== -->
+
+<div class="dashboard-grid secondary-grid">
+
+
+    <!-- =================================================
+         DEVELOPER SUBMISSIONS
+    ================================================== -->
+
+    <section class="panel submissions-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <span class="section-label">
+                    DEVELOPER SUBMISSIONS
+                </span>
+
+                <h2>
+                    Tasks Waiting for QA
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="review-list">
+
+            {% for task in review_tasks %}
+
+                <div class="review-item">
+
+                    <!-- ICON -->
+
+                    <div class="review-icon">
+                        ✓
+                    </div>
+
+
+                    <!-- CONTENT -->
+
+                    <div class="review-content">
+
+                        <div class="review-title-row">
+
+                            <strong>
+                                {{ task.title }}
+                            </strong>
+
+                            <span class="status {{ task.status|lower|cut:' ' }}">
+                                {{ task.status }}
+                            </span>
+
+                        </div>
+
+
+                        <p>
+
+                            {% if task.description %}
+
+                                {{ task.description|truncatechars:120 }}
+
+                            {% else %}
+
+                                No task description provided.
+
+                            {% endif %}
+
+                        </p>
+
+
+                        <div class="review-meta">
+
+                            <span>
+                                Project:
+                                <strong>
+                                    {% if task.project %}
+                                        {{ task.project.project_name }}
+                                    {% else %}
+                                        No Project
+                                    {% endif %}
+                                </strong>
+                            </span>
+
+
+                            <span>
+                                Developer:
+                                <strong>
+
+                                    {% if task.assigned_to %}
+
+                                        {{ task.assigned_to.full_name|default:task.assigned_to.email }}
+
+                                    {% else %}
+
+                                        Unassigned
+
+                                    {% endif %}
+
+                                </strong>
+                            </span>
+
+
+                            <span>
+                                Priority:
+                                <strong>
+                                    {{ task.priority }}
+                                </strong>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTION -->
+
+                    <div class="review-action">
+
+                        <a
+                            href="{% url 'task_detail' pk=task.task_id %}"
+                            class="view-task-btn"
+                        >
+                            Open Task
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    No developer tasks are currently waiting
+                    for QA review.
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RECENT ISSUES
+    ================================================== -->
+
+    <section class="panel bugs-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <span class="section-label">
+                    ISSUE TRACKING
+                </span>
+
+                <h2>
+                    Recent Issues
+                </h2>
+
+            </div>
+
+            <a href="{% url 'tasks' %}">
+                View All
+            </a>
+
+        </div>
+
+
+        <div class="bug-list">
+
+            {% for bug in recent_bugs %}
+
+                <div class="bug-item">
+
+
+                    <!-- ISSUE CODE -->
+
+                    <div class="bug-code">
+                        ISSUE-{{ bug.task_id }}
+                    </div>
+
+
+                    <!-- BUG DETAILS -->
+
+                    <div class="bug-details">
+
+                        <strong>
+                            {{ bug.title }}
+                        </strong>
+
+                        {% if bug.project %}
+
+                            <span>
+                                {{ bug.project.project_name }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- SEVERITY -->
+
+                    {% if bug.severity %}
+
+                        <span class="severity {{ bug.severity|lower }}">
+                            {{ bug.severity }}
+                        </span>
+
+                    {% endif %}
+
+
+                    <!-- STATUS -->
+
+                    {% if bug.status %}
+
+                        <span class="bug-status {{ bug.status|lower|cut:' ' }}">
+                            {{ bug.status }}
+                        </span>
+
+                    {% endif %}
+
+
+                    <!-- ACTION -->
+
+                    <a
+                        href="{% url 'task_detail' pk=bug.task_id %}"
+                        class="view-issue-btn"
+                    >
+                        Review
+                    </a>
+
+                </div>
+
+
+            {% empty %}
+
+                <div class="empty-bugs">
+                    No reported issues waiting for review.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

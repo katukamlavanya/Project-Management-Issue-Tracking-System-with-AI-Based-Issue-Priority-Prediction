@@ -1,0 +1,669 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Developer Workspace | Project Hub</title>
+
+    <link rel="stylesheet" href="{% static 'developer_dashboard.css' %}">
+</head>
+
+<body>
+
+<div class="developer-page">
+
+    <!-- =========================================
+         TOP HEADER
+    ========================================== -->
+
+    <header class="developer-header">
+
+        <div class="brand-area">
+
+            <div class="brand-logo">
+                PH
+            </div>
+
+            <div>
+                <h1>PROJECT HUB</h1>
+                <span>Developer Workspace</span>
+            </div>
+
+        </div>
+
+
+        <div class="header-user">
+
+            <div class="user-avatar">
+
+                {% if request.user.full_name %}
+                    {{ request.user.full_name|first|upper }}
+                {% else %}
+                    {{ request.user.email|first|upper }}
+                {% endif %}
+
+            </div>
+
+
+            <div class="user-info">
+
+                <strong>
+
+                    {% if request.user.full_name %}
+                        {{ request.user.full_name }}
+                    {% else %}
+                        Developer
+                    {% endif %}
+
+                </strong>
+
+                <span>
+                    {{ request.user.email }}
+                </span>
+
+            </div>
+
+
+            <a href="{% url 'logout' %}" class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="developer-container">
+
+
+        <!-- =========================================
+             PAGE INTRO
+        ========================================== -->
+
+        <section class="welcome-section">
+
+            <div>
+
+                <span class="page-label">
+                    DEVELOPER PORTAL
+                </span>
+
+                <h2>
+                    Welcome back, Developer
+                </h2>
+
+                <p>
+                    Manage your assigned development tasks,
+                    fix reported issues, update progress,
+                    and collaborate with your project team.
+                </p>
+
+            </div>
+
+
+            <div class="workspace-status">
+
+                <span class="status-dot"></span>
+
+                Workspace Active
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             STATISTICS
+        ========================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- ASSIGNED TASKS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    T
+                </div>
+
+                <div>
+
+                    <strong>
+                        {{ total_tasks|default:"0" }}
+                    </strong>
+
+                    <span>
+                        Assigned Tasks
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ACTIVE TASKS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    !
+                </div>
+
+                <div>
+
+                    <strong>
+                        {{ active_tasks|default:"0" }}
+                    </strong>
+
+                    <span>
+                        Active Tasks
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- IN REVIEW -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    R
+                </div>
+
+                <div>
+
+                    <strong>
+                        {{ review_tasks|default:"0" }}
+                    </strong>
+
+                    <span>
+                        In Review
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMPLETED -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    ✓
+                </div>
+
+                <div>
+
+                    <strong>
+                        {{ completed_tasks|default:"0" }}
+                    </strong>
+
+                    <span>
+                        Completed
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             DEVELOPER WORKSPACE
+        ========================================== -->
+
+        <section class="workspace-card">
+
+
+            <div class="workspace-header">
+
+                <div>
+
+                    <span class="section-label">
+                        DEVELOPMENT WORKSPACE
+                    </span>
+
+                    <h3>
+                        Your Development Queue
+                    </h3>
+
+                    <p>
+                        Work on assigned tasks, resolve bugs,
+                        and keep project progress up to date.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 ACTIONS
+            ========================================== -->
+
+            <div class="developer-actions">
+
+
+                <!-- MY TASKS -->
+
+                <a href="{% url 'tasks' %}" class="developer-action">
+
+                    <div class="action-icon blue-icon">
+                        ✓
+                    </div>
+
+                    <div class="action-content">
+
+                        <h4>
+                            My Assigned Tasks
+                        </h4>
+
+                        <p>
+                            View tasks assigned to you and
+                            update their development status.
+                        </p>
+
+                    </div>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </a>
+
+
+
+                <!-- PROJECTS -->
+
+                <a href="{% url 'projects' %}" class="developer-action">
+
+                    <div class="action-icon purple-icon">
+                        P
+                    </div>
+
+                    <div class="action-content">
+
+                        <h4>
+                            My Projects
+                        </h4>
+
+                        <p>
+                            View projects and understand the
+                            work assigned to your development team.
+                        </p>
+
+                    </div>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </a>
+
+
+
+                <!-- BUGS / ISSUES -->
+
+                <a href="{% url 'bug_issue_queue' %}" class="developer-action">
+
+                    <div class="action-icon red-icon">
+                        !
+                    </div>
+
+                    <div class="action-content">
+
+                        <h4>
+                            Bug &amp; Issue Queue
+                        </h4>
+
+                        <p>
+                            Review reported issues and work
+                            on fixing active bugs.
+                        </p>
+
+                    </div>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </a>
+
+
+
+                <!-- ACTIVITY -->
+
+                <a href="{% url 'activity' %}" class="developer-action">
+
+                    <div class="action-icon green-icon">
+                        A
+                    </div>
+
+                    <div class="action-content">
+
+                        <h4>
+                            Development Activity
+                        </h4>
+
+                        <p>
+                            Review development actions,
+                            updates, and recent project activity.
+                        </p>
+
+                    </div>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             QA RETURNED TASKS / ISSUES & BUGS
+        ========================================== -->
+
+        {% if qa_returned_tasks %}
+
+        <section class="qa-returned-card">
+
+
+            <div class="qa-returned-header">
+
+                <span class="section-label">
+                    QA FEEDBACK
+                </span>
+
+                <h3>
+                    Issues &amp; Bugs / Fixes Required
+                </h3>
+
+                <p>
+                    These tasks were returned by QA and require
+                    fixes before they can be tested again.
+                </p>
+
+            </div>
+
+
+
+            <div class="qa-returned-list">
+
+
+                {% for task in qa_returned_tasks %}
+
+
+                <a href="{% url 'task_detail' task.pk %}"
+                   class="qa-returned-item">
+
+
+                    <div class="qa-returned-icon">
+                        !
+                    </div>
+
+
+                    <div class="qa-returned-content">
+
+                        <strong>
+                            {{ task.title }}
+                        </strong>
+
+                        <span>
+                            QA returned for fixes
+                        </span>
+
+                    </div>
+
+
+                    <span class="qa-returned-arrow">
+                        →
+                    </span>
+
+
+                </a>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- =========================================
+             DEVELOPER RESPONSIBILITIES
+        ========================================== -->
+
+        <section class="responsibilities-card">
+
+
+            <div class="responsibilities-header">
+
+                <span class="section-label">
+                    DEVELOPER RESPONSIBILITIES
+                </span>
+
+                <h3>
+                    What you can do
+                </h3>
+
+            </div>
+
+
+
+            <div class="responsibility-grid">
+
+
+                <!-- RESPONSIBILITY 1 -->
+
+                <div class="responsibility">
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Work on Assigned Tasks
+                        </strong>
+
+                        <p>
+                            View and work on development tasks
+                            assigned by the project team.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RESPONSIBILITY 2 -->
+
+                <div class="responsibility">
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Update Task Status
+                        </strong>
+
+                        <p>
+                            Keep tasks updated as development
+                            progresses.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RESPONSIBILITY 3 -->
+
+                <div class="responsibility">
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Fix Reported Issues
+                        </strong>
+
+                        <p>
+                            Review bugs and resolve issues
+                            reported by testers or clients.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RESPONSIBILITY 4 -->
+
+                <div class="responsibility">
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Add Comments &amp; Files
+                        </strong>
+
+                        <p>
+                            Communicate progress and attach
+                            relevant development files.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RESPONSIBILITY 5 -->
+
+                <div class="responsibility">
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Collaborate With Team
+                        </strong>
+
+                        <p>
+                            Coordinate with project managers,
+                            testers, and other developers.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RESPONSIBILITY 6 -->
+
+                <div class="responsibility">
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Track Development Activity
+                        </strong>
+
+                        <p>
+                            Review your recent actions and
+                            project updates.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             FOOTER
+        ========================================== -->
+
+        <footer class="developer-footer">
+
+            <span>
+                Project Hub Management System
+            </span>
+
+            <span>
+                Developer Workspace
+            </span>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
